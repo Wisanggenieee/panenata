@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\PastikanAkunAktif;
+use App\Http\Middleware\PastikanPeran;
+use App\Support\Menu;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Diperiksa di tiap halaman, supaya akun yang dinonaktifkan langsung keluar.
+        $middleware->web(append: [PastikanAkunAktif::class]);
+        $middleware->alias(['peran' => PastikanPeran::class]);
+        $middleware->redirectGuestsTo(fn () => route('masuk'));
+        $middleware->redirectUsersTo(fn (Request $request) => Menu::dashboard($request->user()->peran));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

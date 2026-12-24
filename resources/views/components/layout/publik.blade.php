@@ -1,4 +1,6 @@
-@props(['judul'])
+@props(['judul', 'popup' => null])
+
+{{-- popup: "masuk" atau "daftar", untuk langsung membuka popupnya. --}}
 
 @php
     $pengguna = auth()->user();
@@ -10,7 +12,7 @@
         : [
             ['label' => 'Panen dibuka', 'alamat' => url('/#panen')],
             ['label' => 'Cara pesan', 'alamat' => url('/#cara')],
-            ['label' => 'Jual hasil panen', 'alamat' => App\Support\Menu::alamat('daftar')],
+            ['label' => 'Jual hasil panen', 'alamat' => route('daftar'), 'popup' => 'popup-daftar'],
         ];
 @endphp
 
@@ -18,17 +20,17 @@
     <div class="flex min-h-dvh flex-col">
         <header x-data="{ buka: false }" x-on:keydown.escape="buka = false" class="sticky top-3 z-20 mx-3 mt-3 laptop:top-4 laptop:mx-6 laptop:mt-4">
             <div class="flex h-16 items-center justify-between gap-6 rounded-full bg-zaitun-tua pr-2 pl-[22px] text-krem laptop:h-[68px] laptop:pr-2.5 laptop:pl-7">
-                <a href="{{ url('/') }}" aria-label="Beranda Panenata" class="inline-flex min-h-12 items-center">
+                <a href="{{ route('beranda') }}" aria-label="Beranda Panenata" class="inline-flex min-h-12 items-center">
                     <img src="{{ asset('aset/logo/panenata-di-hijau.svg') }}" alt="" width="150" height="32" class="hidden laptop:block">
                     <img src="{{ asset('aset/logo/nn-di-hijau.svg') }}" alt="" width="34" height="40" class="laptop:hidden">
                 </a>
 
                 <nav aria-label="Menu utama" class="hidden items-center gap-1.5 laptop:flex">
                     @foreach ($tautan as $item)
-                        <a href="{{ $item['alamat'] }}" class="rounded-full px-[18px] py-3 whitespace-nowrap hover:bg-daun-tua">{{ $item['label'] }}</a>
+                        <a href="{{ $item['alamat'] }}" @isset($item['popup']) data-buka-popup="{{ $item['popup'] }}" @endisset class="rounded-full px-[18px] py-3 whitespace-nowrap hover:bg-daun-tua">{{ $item['label'] }}</a>
                     @endforeach
                     @guest
-                        <a href="{{ App\Support\Menu::alamat('masuk') }}" class="ml-2 rounded-full bg-krem px-[26px] py-3 font-medium text-zaitun-tua hover:bg-pucuk">Masuk</a>
+                        <a href="{{ route('masuk') }}" data-buka-popup="popup-masuk" class="ml-2 rounded-full bg-krem px-[26px] py-3 font-medium text-zaitun-tua hover:bg-pucuk">Masuk</a>
                     @endguest
                 </nav>
 
@@ -40,10 +42,10 @@
 
             <nav id="menu-hp" aria-label="Menu utama" x-show="buka" x-cloak x-on:click="buka = false" class="absolute inset-x-0 top-20 rounded-kartu bg-zaitun-tua px-6 py-2 text-isi-besar text-krem laptop:hidden">
                 @foreach ($tautan as $item)
-                    <a href="{{ $item['alamat'] }}" class="block border-b border-daun-tua py-[15px] last:border-0">{{ $item['label'] }}</a>
+                    <a href="{{ $item['alamat'] }}" @isset($item['popup']) data-buka-popup="{{ $item['popup'] }}" @endisset class="block border-b border-daun-tua py-[15px] last:border-0">{{ $item['label'] }}</a>
                 @endforeach
                 @guest
-                    <a href="{{ App\Support\Menu::alamat('masuk') }}" class="block py-[15px]">Masuk</a>
+                    <a href="{{ route('masuk') }}" data-buka-popup="popup-masuk" class="block py-[15px]">Masuk</a>
                 @endguest
             </nav>
         </header>
@@ -54,4 +56,9 @@
 
         <footer class="bg-zaitun-tua px-5 py-6 text-teks-menu laptop:px-12">&copy; {{ now()->year }} Panenata. Dibuat oleh Wisanggeni C Manggalar. Hak cipta dilindungi.</footer>
     </div>
+
+    @guest
+        <x-akun.popup-masuk :buka="$popup === 'masuk'" />
+        <x-akun.popup-daftar :buka="$popup === 'daftar'" />
+    @endguest
 </x-layout.dasar>

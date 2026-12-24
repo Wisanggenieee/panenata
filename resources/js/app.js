@@ -7,8 +7,13 @@ Alpine.start();
 document.addEventListener('click', (kejadian) => {
     const pembuka = kejadian.target.closest('[data-buka-popup]');
 
-    if (pembuka) {
-        document.getElementById(pembuka.dataset.bukaPopup)?.showModal();
+    const popup = pembuka && document.getElementById(pembuka.dataset.bukaPopup);
+
+    // Tautan yang dibuka di tab baru (Ctrl atau Cmd + klik) dibiarkan bekerja seperti biasa.
+    if (popup && ! kejadian.ctrlKey && ! kejadian.metaKey) {
+        kejadian.preventDefault();
+        pembuka.closest('dialog')?.close();
+        popup.showModal();
     }
 
     // Isi popup ada di dalam kotak lain, jadi yang kena langsung di <dialog> pasti latar gelapnya.
@@ -16,6 +21,9 @@ document.addEventListener('click', (kejadian) => {
         kejadian.target.closest('dialog')?.close();
     }
 });
+
+// Alamat /masuk dan /daftar langsung membuka popupnya.
+document.querySelector('dialog[data-langsung-buka]')?.showModal();
 
 const kunciTombol = (form, terkunci) => {
     form.querySelectorAll('button:not([type="button"])').forEach((tombol) => {

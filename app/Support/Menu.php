@@ -34,6 +34,12 @@ class Menu
         };
     }
 
+    /** Halaman pertama setelah masuk, yaitu menu teratas tiap peran. */
+    public static function dashboard(Peran $peran): string
+    {
+        return route(self::untuk($peran)[0]['rute']);
+    }
+
     /** Alamat halaman, atau "#" kalau halamannya belum dibuat di tugas berikutnya. */
     public static function alamat(string $rute): string
     {

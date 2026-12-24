@@ -23,11 +23,18 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, SoftDeletes;
 
+    public const PESAN_NONAKTIF = 'Akun ini dinonaktifkan. Hubungi admin.';
+
     /** Sama dengan nilai bawaan di tabel, supaya terbaca sejak akun baru dibuat. */
     protected $attributes = [
         'peran' => 'pembeli',
         'status' => 'aktif',
     ];
+
+    public function aktif(): bool
+    {
+        return $this->status === StatusAkun::Aktif;
+    }
 
     public function profilPetani(): HasOne
     {

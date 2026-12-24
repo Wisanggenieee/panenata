@@ -1,11 +1,32 @@
 <?php
 
+use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\KomponenController;
+use App\Http\Controllers\MasukController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::view('/', 'beranda')->name('beranda');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [MasukController::class, 'form'])->name('masuk');
+    Route::post('/masuk', [MasukController::class, 'masuk'])->middleware('throttle:masuk');
+    Route::get('/daftar', [DaftarController::class, 'form'])->name('daftar');
+    Route::post('/daftar', [DaftarController::class, 'simpan']);
+});
+
+Route::post('/keluar', [MasukController::class, 'keluar'])->middleware('auth')->name('keluar');
+
+Route::middleware(['auth', 'peran:pembeli'])->prefix('pembeli')->name('pembeli.')->group(function () {
+    Route::view('/pesanan', 'pembeli.pesanan')->name('pesanan');
+});
+
+Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->group(function () {
+    Route::view('/', 'petani.ringkasan')->name('ringkasan');
+});
+
+Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('/', 'admin.ringkasan')->name('ringkasan');
 });
 
 Route::middleware(HanyaLokal::class)->prefix('komponen')->name('komponen.')->controller(KomponenController::class)->group(function () {

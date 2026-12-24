@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\Peran;
+use App\Enums\StatusAkun;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -52,5 +53,10 @@ class UserFactory extends Factory
     public function admin(): static
     {
         return $this->state(['peran' => Peran::Admin]);
+    }
+
+    public function nonaktif(): static
+    {
+        return $this->state(['status' => StatusAkun::Nonaktif]);
     }
 }
