@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Support;
+
+use App\Enums\Peran;
+use Illuminate\Support\Facades\Route;
+
+/** Isi menu samping dashboard untuk tiap peran. */
+class Menu
+{
+    /** @return list<array{rute: string, label: string, ikon: string}> */
+    public static function untuk(Peran $peran): array
+    {
+        return match ($peran) {
+            Peran::Pembeli => [
+                ['rute' => 'pembeli.pesanan', 'label' => 'Pesanan Saya', 'ikon' => 'tas'],
+                ['rute' => 'panen.cari', 'label' => 'Cari Panen', 'ikon' => 'daun'],
+                ['rute' => 'pembeli.nota', 'label' => 'Nota', 'ikon' => 'berkas'],
+            ],
+            Peran::Petani => [
+                ['rute' => 'petani.ringkasan', 'label' => 'Ringkasan', 'ikon' => 'rumah'],
+                ['rute' => 'petani.panen', 'label' => 'Panen Saya', 'ikon' => 'daun'],
+                ['rute' => 'petani.profil', 'label' => 'Profil', 'ikon' => 'orang'],
+            ],
+            Peran::Admin => [
+                ['rute' => 'admin.ringkasan', 'label' => 'Ringkasan', 'ikon' => 'rumah'],
+                ['rute' => 'admin.petani', 'label' => 'Petani', 'ikon' => 'orang-banyak'],
+                ['rute' => 'admin.pembeli', 'label' => 'Pembeli', 'ikon' => 'orang'],
+                ['rute' => 'admin.panen', 'label' => 'Panen', 'ikon' => 'daun'],
+                ['rute' => 'admin.pembayaran', 'label' => 'Pembayaran', 'ikon' => 'kartu'],
+                ['rute' => 'admin.kuota', 'label' => 'Pembagian Kuota', 'ikon' => 'grafik'],
+                ['rute' => 'admin.laporan', 'label' => 'Laporan', 'ikon' => 'berkas'],
+            ],
+        };
+    }
+
+    /** Alamat halaman, atau "#" kalau halamannya belum dibuat di tugas berikutnya. */
+    public static function alamat(string $rute): string
+    {
+        return Route::has($rute) ? route($rute) : '#';
+    }
+}
