@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panen, admin panenata</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#46542A}a:hover{color:#232C12}
+a[aria-label="Beranda panenata"]{display:inline-flex;align-items:center;min-height:48px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.foto-u{position:relative}.foto-u:focus-within{outline:3px solid #8D9A56;outline-offset:2px}
+.k{container-type:inline-size}
+.app{display:flex;align-items:stretch}
+.side{width:264px;flex:none;box-sizing:border-box;background:#232C12;color:#F4EDE6;padding:30px 16px 24px;display:flex;flex-direction:column;gap:34px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 14px;color:#CFD3B4;text-decoration:none;font-size:16px;font-weight:500;border-radius:12px;white-space:nowrap}
+.nav a:hover{color:#FFFFFF;background:rgba(244,237,230,.07)}
+.nav a[aria-current]{background:#46542A;color:#FFFFFF}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8D9A56;outline-offset:2px}
+.n{margin-left:auto;min-width:24px;box-sizing:border-box;padding:1px 7px;text-align:center;font-size:14px;font-weight:600;background:#C9CFA0;color:#232C12;border-radius:999px}
+a[style*="999px"]{font-weight:500}
+.sm{display:none!important}
+.isi{flex:1;min-width:0;box-sizing:border-box;padding:40px 48px 56px;display:flex;flex-direction:column;gap:36px}
+.p{border-radius:20px;background:#FFFFFF;padding:28px 30px;box-sizing:border-box;min-width:0}
+.h1{margin:0;font-size:40px;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+.h2{margin:0;font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.r{color:#5E6845;font-size:16px;font-weight:400}
+label{font-size:16px;font-weight:500}label .r{font-weight:400}
+dd{font-weight:500}dt.r,dt .r{font-weight:400}
+.cur{font-size:max(.5em,14px);font-weight:500;letter-spacing:0;color:#5E6845;margin-right:.18em;vertical-align:.34em}
+.sat{font-size:max(.5em,14px);font-weight:500;letter-spacing:0;color:#5E6845;margin-left:.22em}
+.fk{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0}
+.fk dt{color:#5E6845;font-size:14px;line-height:1.43}
+.fk dd{margin:1px 0 0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk dd .w{font-weight:400;color:#5E6845}
+.k button:not(:disabled),.k a[style*="999px"]{transition:transform .15s ease-out,box-shadow .15s ease-out,background-color .15s ease-out}
+.k button:not(:disabled):active,.k a[style*="999px"]:active{transform:scale(.97)}
+.k [style*="background: #232C12"][style*="999px"]:not(:disabled):hover{box-shadow:inset 0 0 0 99px rgba(255,255,255,.1)}
+.k [style*="background: #E4DFCC"]:not(:disabled):hover,.k [style*="background: #F4EDE6"][style*="999px"]:hover,.k [style*="background: #C9CFA0"][style*="999px"]:hover{box-shadow:inset 0 0 0 99px rgba(35,44,18,.07)}
+.krt{color:#232C12;text-decoration:none;display:block;min-width:0;position:relative;border-radius:24px;overflow:hidden;isolation:isolate;height:446px;background:#C9CFA0}
+.krt .ft{position:absolute;inset:0 0 auto;height:66%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.krt .ft img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.krt .tg{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:#FFFFFF;font-size:14px;line-height:1.43;font-weight:500}
+.krt .pa{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:999px;background:#232C12;color:#F4EDE6;display:grid;place-items:center}
+.krt .pa svg{transition:transform .28s cubic-bezier(.2,.8,.2,1);transform:rotate(-45deg)}
+.krt .pn{position:absolute;left:8px;right:8px;bottom:8px;border-radius:18px;background:#FFFFFF;padding:16px 18px 18px}
+.krt .nm{font-size:18px;font-weight:600;line-height:1.334;letter-spacing:-.01em}
+.krt .mt{color:#5E6845;font-size:16px}
+.krt .hg{margin-top:8px;font-size:28px;font-weight:600;line-height:1.143;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.krt .br{height:8px;border-radius:9px;background:#E9E5D8;overflow:hidden;margin-top:14px}
+.krt .br div{height:100%;border-radius:9px;transform-origin:0 50%}
+.krt .kt{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px;line-height:1.43;white-space:nowrap;font-variant-numeric:tabular-nums}
+.krt .ak{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.krt .ak>span{overflow:hidden;min-height:0}
+.krt .ak b{display:flex;align-items:center;justify-content:center;height:48px;margin-top:14px;border-radius:999px;background:#232C12;color:#F4EDE6;font-size:16px;font-weight:500}
+.krt:hover .ft img,.krt:focus-visible .ft img{transform:scale(1.09) translateY(-3%)}
+.krt:hover .pa svg,.krt:focus-visible .pa svg{transform:none}
+.krt:hover .ak,.krt:focus-visible .ak{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1)}
+.krt:focus-visible{outline:3px solid #8D9A56;outline-offset:3px}
+@container (max-width:860px){.krt{height:484px}.krt .ft{height:60%}.krt .ak{grid-template-rows:1fr;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.krt *{transition:none!important;animation:none!important}}
+.f{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums;color:#232C12;background:#FFFFFF;border:1px solid #A7AC8E;border-radius:12px;padding:10px 14px;min-height:48px;font-weight:400}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums;width:100%}
+.t th,.t td{padding:14px 0;font-weight:400;border-bottom:1px solid #E3DECF;text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.t thead th{color:#5E6845;font-size:14px;font-weight:500;padding-top:0}
+.t tbody th{font-weight:600}
+.t tfoot th,.t tfoot td{border-bottom:0;font-weight:600}
+.s{display:inline-block;justify-self:end;padding:3px 11px;font-size:14px;font-weight:500;border-radius:999px;white-space:nowrap;background:#E3E8C8;color:#33401A}
+.kuning{background:#F3E3B5;color:#5A4200}
+.merah{background:#F2D9CF;color:#7D2B14}
+.abu{background:#E8E4D8;color:#4A4A3C}
+@container (max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;padding:12px 20px;gap:0}
+.merek{display:flex;align-items:center;justify-content:space-between}
+.lg{display:none!important}
+.sm{display:flex!important}
+.nav,.siapa{display:none!important}
+.nav.buka{display:flex!important;padding:10px 0 14px}
+.isi{padding:28px 20px 48px;gap:28px}
+.h1{font-size:32px}
+.p{padding:22px 20px}
+}
+.app{}
+.tb{container:tb / inline-size}.tk{container:tk / inline-size}
+@container tb (max-width:640px){
+.t{min-width:0!important;display:block}.t thead{display:none}.t tbody,.t tfoot{display:block}
+.t tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 16px;padding:14px 0;border-bottom:1px solid #E3DECF}
+.t tfoot tr{border-bottom:0}
+.t th,.t td{display:block;padding:0;border:0;white-space:normal;width:auto!important}
+.t th:first-child{flex:1 1 100%;font-size:16px}
+.t [data-l]{flex:1 1 100%;display:flex;justify-content:space-between;gap:16px;text-align:right!important}
+.t [data-l]::before{content:attr(data-l);color:#535E35;font-weight:500}
+}
+@container tk (max-width:480px){
+.t{min-width:0!important;display:block}.t thead{display:none}.t tbody,.t tfoot{display:block}
+.t tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 16px;padding:14px 0;border-bottom:1px solid #E3DECF}
+.t tfoot tr{border-bottom:0}
+.t th,.t td{display:block;padding:0;border:0;white-space:normal;width:auto!important}
+.t th:first-child{flex:1 1 100%;font-size:16px}
+.t [data-l]{flex:1 1 100%;display:flex;justify-content:space-between;gap:16px;text-align:right!important}
+.t [data-l]::before{content:attr(data-l);color:#535E35;font-weight:500}
+}
+.tk .t td{flex:1 1 0}
+@container (max-width:860px){.app{min-height:0!important}.p .fk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}}
+.krop{border-radius:14px;position:relative;aspect-ratio:4/3;overflow:hidden;background:#C9CFA0;touch-action:none;user-select:none}
+.krop:focus-visible{outline:3px solid #8D9A56;outline-offset:2px}
+.krop img{display:block;width:100%;height:100%;pointer-events:none}
+.krop img[style*=contain],.fc[style*=contain]{box-sizing:border-box;padding:6%}
+.rata .krop{border-radius:0}
+@container (max-width:860px){.bnd{background:rgba(24,31,12,.62)!important}}
+.pilihf{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#E4DFCC;color:#232C12;cursor:pointer}
+.pilihf:focus-within,.slot:focus-within{outline:3px solid #8D9A56;outline-offset:2px}
+.syarat{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:7px}
+.kosongf{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box}
+.tab{font:inherit;font-weight:500;border:0;background:transparent;cursor:pointer;color:#535E35;min-height:48px;padding:0 2px;margin-right:24px;border-bottom:3px solid transparent}
+.tab[aria-pressed=true]{color:#232C12;border-color:#232C12}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:#232C12;border:0;border-bottom:1px solid #E3DECF;background:transparent;cursor:pointer;padding:15px 16px}
+.pt:hover{background:#F8F5EE}
+.pt[aria-pressed=true]{background:#E3E6CB;border-radius:12px;border-color:transparent}
+@container (max-width:860px){.tab{font-size:16px;margin-right:12px;white-space:nowrap}.tabs{padding:0!important}.pf{grid-template-columns:84px minmax(0,1fr)!important}.pf>span:first-child{grid-row:1/span 4!important}.pf>span:not(:first-child){grid-column:2;justify-self:start;text-align:left!important}}
+
+</style>
+</helmet>
+<div class="k" style="background: #F4EDE6; color: #232C12; font-family: 'Host Grotesk', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5">
+<div class="app" style="min-height: 900px">
+<aside class="side"><div class="merek"><span class="lg" style="display: block; padding: 0 14px"><img src="../aset/logo/panenata-di-hijau.svg" alt="panenata" width="150" height="32"></span><span class="sm"><img src="../aset/logo/nn-di-hijau.svg" alt="panenata" width="34" height="40"></span><button class="sm" type="button" onClick="{{ bukaNav }}" aria-label="{{ labelNav }}" aria-expanded="{{ nav }}" style="font: inherit; border: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 50%; background: rgba(244, 237, 230, .16); color: #F4EDE6; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="{{ ikonNav }}"></path></svg></button></div>
+<nav class="{{ navKelas }}" aria-label="Menu pengelola panenata"><a href="12-admin-ringkasan.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M3 9.500L10 3.500l7 6V17H3zM8 17v-5h4v5"></path></svg><span>Ringkasan</span></a><a href="13-admin-petani.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M7.500 9.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 17c0-3 2.500-5 5.500-5s5.500 2 5.500 5M13 4a3 3 0 0 1 0 5.500M15 12.300c1.800.7 3 2.400 3 4.700"></path></svg><span>Petani</span><span class="n">3</span></a><a href="16-admin-pembeli.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M10 10a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3.500 17.500c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500"></path></svg><span>Pembeli</span></a><a href="15-admin-panen.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M4 16C4 8 9 4 17 3.500 17 11.500 13 16 6 15M4 17c1.500-4 4-7 8-9"></path></svg><span>Panen</span><span class="n">1</span></a><a href="17-admin-pembayaran.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M2.500 5h15v10.500h-15zM2.500 8.500h15M5.500 12.500h3"></path></svg><span>Pembayaran</span><span class="n">2</span></a><a href="14-admin-pembagian-kuota.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M3 17V11h4v6M8 17V6h4v11M13 17V3h4v14"></path></svg><span>Pembagian Kuota</span><span class="n">1</span></a><a href="18-admin-laporan.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M5 2.500h7l3.500 3.500v11.500H5zM8 10h5M8 13.500h5"></path></svg><span>Laporan</span></a></nav>
+<div class="siapa" style="border-top: 1px solid #46542A; padding: 18px 14px 0"><div style="font-weight: 600">Admin</div><div style="font-size: 16px; color: #CFD3B4">Pengelola Panenata</div><a href="01-beranda.html" style="display: inline-block; padding: 12px 0; color: #F4EDE6; text-underline-offset: 4px">Keluar</a></div></aside>
+<main class="isi">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px"><div><h1 class="h1">Panen</h1><p style="margin: 6px 0 0; color: #5E6845">{{ ringkas }}</p></div><button type="button" onClick="{{ tambah }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #232C12; color: #F4EDE6; padding: 0 24px; min-height: 50px">Tambah panen</button></header><sc-if value="{{ adaKabar }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; border-radius: 14px; background: #232C12; color: #F4EDE6; padding: 12px 24px; min-height: 48px"><span>{{ kabar }}</span><sc-if value="{{ bisaUrung }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ urung }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; color: #F4EDE6">Kembalikan</button></sc-if></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section class="p" style="flex: 1 1 480px; padding-left: 14px; padding-right: 14px"><div class="tabs" style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3DECF; padding: 0 16px"><sc-for list="{{ tab }}" as="t" hint-placeholder-count="3"><button class="tab" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pilih }}">{{ t.nama }} ({{ t.n }})</button></sc-for></div>
+<sc-for list="{{ daftar }}" as="p" hint-placeholder-count="5"><button class="pt pf" type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pilih }}" style="grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center"><span style="grid-row: 1 / span 2; display: block; width: 84px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: {{ p.bg }}"><img class="fc" src="{{ p.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: {{ p.fit }}; object-position: {{ p.pos }}"></span><span style="font-size: 18px; font-weight: 600; line-height: 1.334; letter-spacing: -.01em">{{ p.nama }}</span><span class="{{ p.kelas }}">{{ p.label }}</span><span class="r">{{ p.petani }}, {{ p.tgl }}</span><span class="r" style="text-align: right">{{ p.kecil }}</span></button></sc-for>
+<sc-if value="{{ kosong }}" hint-placeholder-val="{{ false }}"><p class="r" style="margin: 0; padding: 28px 16px">Tidak ada panen di sini.</p></sc-if></section>
+<section class="p rata" style="flex: 1 1 400px; padding: 0; overflow: hidden">
+<sc-if value="{{ lihat }}" hint-placeholder-val="{{ true }}"><div><sc-for list="{{ rinci }}" as="d" hint-placeholder-count="1"><div><div class="krop" tabindex="0" role="group" aria-label="{{ kArah }}" onPointerDown="{{ kTurun }}" onPointerMove="{{ kGerak }}" onPointerUp="{{ kLepas }}" onPointerCancel="{{ kLepas }}" onKeyDown="{{ kTombol }}" style="cursor: {{ kKursor }}"><sc-if value="{{ kAda }}" hint-placeholder-val="{{ true }}"><img src="{{ kSrc }}" alt="Foto panen" draggable="false" style="object-fit: {{ kFit }}; object-position: {{ kPos }}"></sc-if><sc-if value="{{ kKosong }}" hint-placeholder-val="{{ false }}"><div class="kosongf">Belum ada foto</div></sc-if></div>
+<div style="padding: 24px 30px 30px"><sc-if value="{{ d.aturFoto }}" hint-placeholder-val="{{ false }}"><div style="margin: 0 0 24px"><p style="margin: 0 0 12px">{{ kKet }}</p><ul class="syarat"><li>Rasio 4:3. Kalau beda, geser fotonya di kotak</li><li>Minimal 1200 x 900 px</li><li>Maksimal 5 MB per foto</li><li>JPG, PNG, atau WebP</li></ul><sc-if value="{{ adaSalah }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 14px 0 0; padding: 12px 16px; background: #F2D9CF; color: #7D2B14">{{ salah }}</p></sc-if><div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px"><label class="pilihf">Pilih foto<input class="sr" type="file" accept="image/jpeg,image/png,image/webp" onChange="{{ unggah }}"></label><button type="button" onClick="{{ simpanFoto }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #232C12; color: #F4EDE6; padding: 0 24px">Simpan foto</button><button type="button" onClick="{{ tutup }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px">Batal</button></div></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px"><h2 class="h2" style="font-size: 28px; line-height: 1.286; letter-spacing: -.02em">{{ d.nama }}</h2><span class="{{ d.kelas }}">{{ d.label }}</span></div><dl style="margin: 18px 0 24px; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 16px"><dt class="r">Petani</dt><dd style="margin: 0">{{ d.petani }}</dd><dt class="r">Harga</dt><dd style="margin: 0">{{ d.rp }}<br><span class="r" style="">Hanya petani yang bisa mengubah</span></dd><dt class="r">Panen</dt><dd style="margin: 0">{{ d.tgl }}</dd><dt class="r">Dipesan</dt><dd style="margin: 0">{{ d.teks }}</dd><dt class="r">DP masuk</dt><dd style="margin: 0">{{ d.dp }}</dd></dl>
+<sc-if value="{{ d.minta }}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 18px; border-radius: 14px; background: #F3E3B5; margin-bottom: 18px"><div style="font-weight: 600">{{ d.petani }} minta panen ini dibatalkan</div><div style="margin-top: 4px">Alasan: {{ d.alasan }}</div></div></sc-if>
+<sc-if value="{{ d.biasa }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 10px"><sc-if value="{{ d.minta }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mBatal }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #232C12; color: #F4EDE6; padding: 0 24px">Setujui pembatalan</button><button type="button" onClick="{{ tolak }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #E4DFCC; color: #232C12; padding: 0 22px">Tolak</button></sc-if><sc-if value="{{ d.bagi }}" hint-placeholder-val="{{ false }}"><a href="14-admin-pembagian-kuota.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #232C12; color: #F4EDE6; text-decoration: none">Bagi kuota</a></sc-if><sc-if value="{{ d.atur }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ tampil }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #E4DFCC; color: #232C12; padding: 0 22px">{{ d.lTampil }}</button><button type="button" onClick="{{ mFoto }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px">Ganti foto</button></sc-if><sc-if value="{{ d.bisaBatal }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ mBatal }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; color: #9B3517">Batalkan panen</button></sc-if><sc-if value="{{ d.bisaHapus }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mHapus }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; color: #9B3517">Hapus</button></sc-if><sc-if value="{{ d.pulih }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pulihkan }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #232C12; color: #F4EDE6; padding: 0 24px">Kembalikan panen</button></sc-if></div></sc-if>
+<sc-if value="{{ d.oBatal }}" hint-placeholder-val="{{ false }}"><div><label>Alasan, dibaca pembeli dan petani<textarea class="f" rows="2" value="{{ alasan }}" onChange="{{ setAlasan }}" style="resize: vertical"></textarea></label><p style="margin: 12px 0 16px">{{ d.dp }} dikembalikan ke {{ d.orang }}. Pembatalan tidak bisa diurungkan.</p><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ batalkan }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #9B3517; color: #FFFFFF; padding: 0 24px">Batalkan dan kembalikan DP</button><button type="button" onClick="{{ tutup }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px">Tidak jadi</button></div></div></sc-if>
+<sc-if value="{{ d.oHapus }}" hint-placeholder-val="{{ false }}"><div><p style="margin: 0 0 16px">Hapus {{ d.nama }}? Belum ada pesanan, dan masih bisa dikembalikan dalam 30 hari.</p><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ hapus }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #9B3517; color: #FFFFFF; padding: 0 24px">Hapus panen</button><button type="button" onClick="{{ tutup }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px">Tidak jadi</button></div></div></sc-if>
+<p class="r" style="margin: 16px 0 0">{{ d.ket }}</p></div></div></sc-for></div></sc-if>
+<sc-if value="{{ form }}" hint-placeholder-val="{{ false }}"><form onSubmit="{{ simpanBaru }}" style="padding: 28px 30px 30px"><h2 class="h2" style="font-size: 28px; line-height: 1.286; letter-spacing: -.02em">Tambah panen</h2><p style="margin: 8px 0 20px">Untuk petani yang kesulitan membuka sendiri. Harganya tetap diisi petani, setelah itu baru tampil di Beranda.</p><div style="display: flex; flex-wrap: wrap; gap: 16px 20px"><label style="flex: 1 1 100%">Petani<select class="f" value="{{ bPetani }}" onChange="{{ sPetani }}"><option>Pak Slamet</option><option>Bu Wati</option><option>Pak Harun</option></select></label><label style="flex: 1 1 100%">Nama hasil panen<input class="f" type="text" value="{{ bNama }}" onChange="{{ sNama }}"></label><label style="flex: 1 1 140px">Perkiraan (kg)<input class="f" type="number" min="1" value="{{ bKira }}" onChange="{{ sKira }}"></label><label style="flex: 1 1 140px">Tanggal panen<input class="f" type="date" value="{{ bTgl }}" onChange="{{ sTgl }}"></label></div><div style="margin: 20px 0 14px"><div class="krop" tabindex="0" role="group" aria-label="{{ kArah }}" onPointerDown="{{ kTurun }}" onPointerMove="{{ kGerak }}" onPointerUp="{{ kLepas }}" onPointerCancel="{{ kLepas }}" onKeyDown="{{ kTombol }}" style="cursor: {{ kKursor }}"><sc-if value="{{ kAda }}" hint-placeholder-val="{{ true }}"><img src="{{ kSrc }}" alt="Foto panen" draggable="false" style="object-fit: {{ kFit }}; object-position: {{ kPos }}"></sc-if><sc-if value="{{ kKosong }}" hint-placeholder-val="{{ false }}"><div class="kosongf">Belum ada foto</div></sc-if></div></div><ul class="syarat"><li>Rasio 4:3. Kalau beda, geser fotonya di kotak</li><li>Minimal 1200 x 900 px</li><li>Maksimal 5 MB per foto</li><li>JPG, PNG, atau WebP</li></ul><label class="pilihf" style="margin-top: 14px">Pilih foto<input class="sr" type="file" accept="image/jpeg,image/png,image/webp" onChange="{{ unggah }}"></label><sc-if value="{{ adaSalah }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 14px 0 0; padding: 12px 16px; background: #F2D9CF; color: #7D2B14">{{ salah }}</p></sc-if><div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px"><button type="submit" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #232C12; color: #F4EDE6; padding: 0 24px">Simpan panen</button><button type="button" onClick="{{ tutup }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px">Batal</button></div></form></sc-if>
+</section></div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1170}}'>
+const rp = (n) => 'Rp' + String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const kg = (n) => String(Math.round(n * 10) / 10).replace('.', ',') + '\u00a0kg';
+const bl = (x) => x.replace('Rp', ''); const ak = (x) => x.split('\u00a0')[0];
+const kerangka = (c) => ({ nav: !!c.state.nav, navKelas: c.state.nav ? 'nav buka' : 'nav', labelNav: c.state.nav ? 'Tutup menu' : 'Buka menu', ikonNav: c.state.nav ? 'M4 4L18 18M18 4L4 18' : 'M2 5H20M2 11H20M2 17H20', bukaNav: () => c.setState({ nav: !c.state.nav }) });
+const MB = (n) => String(Math.ceil(n / 104857.6) / 10).replace('.', ',') + ' MB';
+/* aturan foto: JPG, PNG, WebP; paling besar 5 MB; ukuran minimal sesuai jenis foto */
+function bacaFoto(e, jenis, ok, gagal) {
+const el = e.target, f = el.files && el.files[0]; if (!f) return;
+if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) { gagal('Format file ini belum bisa dipakai. Pilih foto JPG, PNG, atau WebP.'); return; }
+if (f.size > 5 * 1048576) { gagal('Foto ini ' + MB(f.size) + ', maksimal 5 MB. Kecilkan dulu atau pilih foto lain.'); return; }
+const r = new FileReader(); r.onerror = () => gagal('Foto tidak bisa dibuka. Coba pilih lagi.');
+r.onload = () => { const g = new Image(); g.onerror = () => gagal('Foto tidak bisa dibuka. Coba foto lain.'); g.onload = () => { const l = g.naturalWidth, t = g.naturalHeight; const kecil = jenis === 'timbangan' ? Math.min(l, t) < 800 : l < 1200 || t < 900; if (kecil) gagal('Foto ini ' + l + ' x ' + t + ' px, terlalu kecil. Minimal ' + (jenis === 'timbangan' ? '800 px di sisi terpendek.' : '1200 x 900 px.')); else ok({ src: r.result, r: l / t, x: 50, y: 50 }); }; g.src = r.result; };
+r.readAsDataURL(f);
+}
+/* kotak 4:3, foto digeser dengan jari, mouse, atau tombol panah */
+const krop = (c, f, set) => {
+const batas = (v) => Math.max(0, Math.min(100, v)); const bisa = !!f && !f.contoh && Math.abs(f.r - 4 / 3) > .01;
+return { kAda: !!f, kKosong: !f, kSrc: f ? f.src : '', kFit: f && f.contoh ? 'cover' : 'cover', kPos: f && !f.contoh ? f.x + '% ' + f.y + '%' : '50% 50%', kKursor: bisa ? 'grab' : 'default', kBisa: bisa, kKet: !f ? 'Belum ada foto' : f.contoh ? 'Ini contoh, ganti dengan fotomu' : !bisa ? 'Rasionya sudah pas' : f.r > 4 / 3 ? 'Geser foto ke kiri atau kanan' : 'Geser foto ke atas atau bawah', kArah: !bisa ? 'Foto panen' : f.r > 4 / 3 ? 'Geser foto ke kiri atau kanan' : 'Geser foto ke atas atau bawah',
+kTurun: (e) => { if (!bisa) return; const k = e.currentTarget.getBoundingClientRect(); c.tarik = { mx: e.clientX, my: e.clientY, x: f.x, y: f.y, lx: k.height * f.r - k.width, ly: k.width / f.r - k.height }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} },
+kGerak: (e) => { const d = c.tarik; if (!d) return; set({ ...f, x: d.lx > 1 ? batas(d.x - (e.clientX - d.mx) / d.lx * 100) : 50, y: d.ly > 1 ? batas(d.y - (e.clientY - d.my) / d.ly * 100) : 50 }); },
+kLepas: () => { c.tarik = null; },
+kTombol: (e) => { const g = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key]; if (!bisa || !g) return; e.preventDefault(); set({ ...f, x: batas(f.x + g[0]), y: batas(f.y + g[1]) }); } };
+};
+const DATA = [
+{ id: 1, nama: 'Cabai Merah Keriting', petani: 'Pak Slamet', harga: 20000, tgl: '12 Jan', kira: 100, pesan: 120, orang: 3, st: 'bagi', tampil: false, bg: '#46542A', foto: { src: '../aset/foto/cabai.webp', contoh: true } },
+{ id: 5, nama: 'Jagung Manis', petani: 'Pak Dirman', harga: 7000, tgl: '25 Jan', kira: 300, pesan: 180, orang: 5, st: 'minta', alasan: 'Lahan terendam banjir sejak 10 Januari.', tampil: true, bg: '#46542A', foto: { src: '../aset/foto/jagung.webp', contoh: true } },
+{ id: 2, nama: 'Tomat', petani: 'Bu Wati', harga: 9000, tgl: '15 Jan', kira: 150, pesan: 95, orang: 4, st: 'buka', tampil: true, bg: '#C9CFA0', foto: { src: '../aset/foto/tomat.webp', contoh: true } },
+{ id: 3, nama: 'Bawang Merah', petani: 'Pak Harun', harga: 28000, tgl: '18 Jan', kira: 200, pesan: 240, orang: 4, st: 'buka', tampil: true, bg: '#8D9A56', foto: { src: '../aset/foto/bawang.webp', contoh: true } },
+{ id: 10, nama: 'Tomat', petani: 'Pak Slamet', harga: 9000, tgl: '28 Jan', kira: 120, pesan: 45, orang: 3, st: 'buka', tampil: true, bg: '#C9CFA0', foto: { src: '../aset/foto/tomat.webp', contoh: true } },
+{ id: 6, nama: 'Jagung Manis', petani: 'Pak Slamet', harga: 7000, tgl: '5 Feb', kira: 150, pesan: 0, orang: 0, st: 'buka', tampil: true, bg: '#46542A', foto: { src: '../aset/foto/jagung.webp', contoh: true } },
+{ id: 9, nama: 'Terong Ungu', petani: 'Bu Wati', harga: 8000, tgl: '2 Feb', kira: 60, pesan: 20, orang: 1, st: 'buka', tampil: true, bg: '#C9CFA0', foto: { src: '../aset/foto/terong.webp', contoh: true } },
+{ id: 4, nama: 'Terong Ungu', petani: 'Bu Sari', harga: 8000, tgl: '20 Jan', kira: 80, pesan: 35, orang: 2, st: 'batal', alasan: 'Gagal panen, tanaman terserang ulat.', bg: '#C9CFA0', foto: { src: '../aset/foto/terong.webp', contoh: true } },
+{ id: 7, nama: 'Terong Ungu', petani: 'Pak Slamet', harga: 8000, tgl: '2 Des', kira: 60, pesan: 60, orang: 2, st: 'selesai', bg: '#C9CFA0', foto: { src: '../aset/foto/terong.webp', contoh: true } },
+{ id: 8, nama: 'Tomat', petani: 'Bu Wati', harga: 9000, tgl: '3 Feb', kira: 90, pesan: 0, orang: 0, st: 'hapus', sisa: 23, bg: '#C9CFA0', foto: { src: '../aset/foto/tomat.webp', contoh: true } }];
+const LB = { bagi: ['Siap dibagi', 's kuning'], minta: ['Minta batal', 's kuning'], buka: ['Dibuka', 's'], harga: ['Menunggu harga', 's kuning'], batal: ['Dibatalkan', 's merah'], selesai: ['Selesai', 's abu'], hapus: ['Terhapus', 's abu'] };
+const KEL = { jalan: ['bagi', 'minta', 'buka', 'harga'], selesai: ['batal', 'selesai'], hapus: ['hapus'] };
+const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+class Component extends DCLogic {
+state = { nav: false, data: DATA, tab: 'jalan', id: 5, mode: '', alasan: '', f: null, salah: '', kabar: '', urung: 0, b: { petani: 'Pak Slamet', nama: '', kira: '', tgl: '' } };
+renderVals() {
+const S = this.state, d = S.data.find((p) => p.id === S.id); const tutup = { mode: '', alasan: '', f: null, salah: '' }; const isi = (k) => (e) => this.setState({ b: { ...S.b, [k]: e.target.value } });
+const ubah = (x, kabar, lain) => this.setState({ data: S.data.map((p) => p.id === S.id ? { ...p, ...x } : p), ...tutup, kabar, urung: 0, ...lain }); const n = (t) => S.data.filter((p) => KEL[t].includes(p.st)).length;
+const hias = (p) => ({ ...p, label: p.st === 'buka' && !p.tampil ? 'Disembunyikan' : LB[p.st][0], kelas: p.st === 'buka' && !p.tampil ? 's abu' : LB[p.st][1], src: p.foto.src, fit: p.foto.contoh ? 'cover' : 'cover', pos: p.foto.contoh ? '50% 50%' : p.foto.x + '% ' + p.foto.y + '%', kecil: p.st === 'hapus' ? 'sisa ' + p.sisa + ' hari' : p.pesan ? 'dipesan ' + kg(p.pesan) : 'belum dipesan' });
+const baru = S.mode === 'baru'; const f = baru ? S.f : S.mode === 'foto' ? S.f : d.foto; const k = krop(this, f, (x) => this.setState({ f: x })); if (!baru && S.mode !== 'foto') { k.kKursor = 'default'; k.kTurun = () => {}; k.kTombol = () => {}; }
+return { ...kerangka(this), ...k, ringkas: S.data.filter((p) => p.st === 'buka' && p.tampil).length + ' tampil di Beranda, ' + S.data.filter((p) => p.st === 'minta' || p.st === 'bagi').length + ' perlu diurus', lihat: !baru, form: baru,
+kabar: S.kabar, adaKabar: !!S.kabar, bisaUrung: !!S.urung, urung: () => this.setState({ data: S.data.map((p) => p.id === S.urung ? { ...p, st: 'buka' } : p), tab: 'jalan', id: S.urung, urung: 0, kabar: 'Panen dikembalikan.' }),
+tab: [['jalan', 'Berjalan'], ['selesai', 'Selesai'], ['hapus', 'Terhapus']].map(([t, nama]) => ({ nama, n: n(t), on: S.tab === t, pilih: () => { const a = S.data.find((p) => KEL[t].includes(p.st)); this.setState({ tab: t, id: a ? a.id : S.id, ...tutup, kabar: '', urung: 0 }); } })),
+daftar: S.data.filter((p) => KEL[S.tab].includes(p.st)).map((p) => ({ ...hias(p), on: p.id === S.id && !baru, pilih: () => this.setState({ id: p.id, ...tutup, kabar: '', urung: 0 }) })), kosong: !n(S.tab),
+rinci: [{ ...hias(d), rp: d.harga ? rp(d.harga) + ' per kg' : 'Belum diisi petani', teks: kg(d.pesan) + ' dari perkiraan ' + kg(d.kira), dp: rp(d.pesan * d.harga * .3), orang: d.orang + ' pembeli', biasa: S.mode === '', aturFoto: S.mode === 'foto', oBatal: S.mode === 'batal', oHapus: S.mode === 'hapus', minta: d.st === 'minta', bagi: d.st === 'bagi', atur: d.st === 'buka', lTampil: d.tampil ? 'Sembunyikan' : 'Tampilkan', bisaBatal: d.st === 'buka' && d.pesan > 0, bisaHapus: (d.st === 'buka' && !d.pesan) || d.st === 'harga', pulih: d.st === 'hapus',
+ket: d.st === 'batal' ? 'Alasan: ' + d.alasan : d.st === 'selesai' ? 'Tersimpan untuk laporan, jadi tidak bisa dihapus.' : d.st === 'hapus' ? 'Hilang permanen dalam ' + d.sisa + ' hari.' : d.st === 'buka' && d.pesan ? 'Sudah ada pesanan, jadi tidak bisa dihapus. Hanya bisa dibatalkan dengan pengembalian DP.' : d.st === 'bagi' ? 'Sudah ditimbang. Pesanan ditutup dan panen tidak tampil lagi di Beranda.' : '' }],
+tampil: () => ubah({ tampil: !d.tampil }, d.nama + (d.tampil ? ' disembunyikan dari Beranda.' : ' tampil di Beranda.')), mFoto: () => this.setState({ ...tutup, mode: 'foto', f: d.foto, kabar: '' }), mBatal: () => this.setState({ ...tutup, mode: 'batal', alasan: d.alasan || '', kabar: '' }), mHapus: () => this.setState({ ...tutup, mode: 'hapus', kabar: '' }), tutup: () => this.setState({ ...tutup, kabar: '' }),
+salah: S.salah, adaSalah: !!S.salah, unggah: (e) => bacaFoto(e, 'panen', (x) => this.setState({ f: x, salah: '' }), (salah) => this.setState({ salah })), simpanFoto: () => ubah({ foto: S.f }, 'Foto diganti.'),
+alasan: S.alasan, setAlasan: (e) => this.setState({ alasan: e.target.value }), tolak: () => ubah({ st: 'buka' }, 'Permintaan batal ditolak. Panen tetap berjalan.'),
+batalkan: () => { if (!S.alasan.trim()) { this.setState({ kabar: 'Isi alasannya dulu.' }); return; } ubah({ st: 'batal', alasan: S.alasan }, d.nama + ' dibatalkan. Pengembalian DP masuk ke menu Pembayaran.', { tab: 'selesai' }); },
+hapus: () => ubah({ st: 'hapus', sisa: 30 }, d.nama + ' dihapus.', { tab: 'hapus', urung: d.id }), pulihkan: () => ubah({ st: d.harga ? 'buka' : 'harga', tampil: !!d.harga }, d.nama + ' dikembalikan.', { tab: 'jalan' }),
+tambah: () => this.setState({ ...tutup, mode: 'baru', kabar: '', b: { petani: 'Pak Slamet', nama: '', kira: '', tgl: '' } }), bPetani: S.b.petani, bNama: S.b.nama, bKira: S.b.kira, bTgl: S.b.tgl, sPetani: isi('petani'), sNama: isi('nama'), sKira: isi('kira'), sTgl: isi('tgl'),
+simpanBaru: (e) => { e.preventDefault(); const b = S.b; const kurang = [!b.nama.trim() && 'nama', !Number(b.kira) && 'perkiraan', !b.tgl && 'tanggal', !S.f && 'foto'].filter(Boolean); if (kurang.length) { this.setState({ salah: 'Isi ' + kurang.join(', ') + ' dulu.' }); return; } const t = b.tgl.split('-'), id = Date.now(); this.setState({ ...tutup, data: [{ id, nama: b.nama, petani: b.petani, harga: 0, tgl: Number(t[2]) + ' ' + BLN[t[1] - 1], kira: Number(b.kira), pesan: 0, orang: 0, st: 'harga', tampil: false, bg: '#C9CFA0', foto: S.f }, ...S.data], tab: 'jalan', id, kabar: b.nama + ' disimpan. Menunggu ' + b.petani + ' mengisi harga.', urung: 0 }); } };
+}
+}
+</script>
+</body>
+</html>

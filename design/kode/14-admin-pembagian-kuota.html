@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pembagian Kuota, admin panenata</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#46542A}a:hover{color:#232C12}
+a[aria-label="Beranda panenata"]{display:inline-flex;align-items:center;min-height:48px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.foto-u{position:relative}.foto-u:focus-within{outline:3px solid #8D9A56;outline-offset:2px}
+.k{container-type:inline-size}
+.app{display:flex;align-items:stretch}
+.side{width:264px;flex:none;box-sizing:border-box;background:#232C12;color:#F4EDE6;padding:30px 16px 24px;display:flex;flex-direction:column;gap:34px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 14px;color:#CFD3B4;text-decoration:none;font-size:16px;font-weight:500;border-radius:12px;white-space:nowrap}
+.nav a:hover{color:#FFFFFF;background:rgba(244,237,230,.07)}
+.nav a[aria-current]{background:#46542A;color:#FFFFFF}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8D9A56;outline-offset:2px}
+.n{margin-left:auto;min-width:24px;box-sizing:border-box;padding:1px 7px;text-align:center;font-size:14px;font-weight:600;background:#C9CFA0;color:#232C12;border-radius:999px}
+a[style*="999px"]{font-weight:500}
+.sm{display:none!important}
+.isi{flex:1;min-width:0;box-sizing:border-box;padding:40px 48px 56px;display:flex;flex-direction:column;gap:36px}
+.p{border-radius:20px;background:#FFFFFF;padding:28px 30px;box-sizing:border-box;min-width:0}
+.h1{margin:0;font-size:40px;font-weight:500;line-height:1.1;letter-spacing:-.03em}
+.h2{margin:0;font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.r{color:#5E6845;font-size:16px;font-weight:400}
+label{font-size:16px;font-weight:500}label .r{font-weight:400}
+dd{font-weight:500}dt.r,dt .r{font-weight:400}
+.cur{font-size:max(.5em,14px);font-weight:500;letter-spacing:0;color:#5E6845;margin-right:.18em;vertical-align:.34em}
+.sat{font-size:max(.5em,14px);font-weight:500;letter-spacing:0;color:#5E6845;margin-left:.22em}
+.fk{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0}
+.fk dt{color:#5E6845;font-size:14px;line-height:1.43}
+.fk dd{margin:1px 0 0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk dd .w{font-weight:400;color:#5E6845}
+.k button:not(:disabled),.k a[style*="999px"]{transition:transform .15s ease-out,box-shadow .15s ease-out,background-color .15s ease-out}
+.k button:not(:disabled):active,.k a[style*="999px"]:active{transform:scale(.97)}
+.k [style*="background: #232C12"][style*="999px"]:not(:disabled):hover{box-shadow:inset 0 0 0 99px rgba(255,255,255,.1)}
+.k [style*="background: #E4DFCC"]:not(:disabled):hover,.k [style*="background: #F4EDE6"][style*="999px"]:hover,.k [style*="background: #C9CFA0"][style*="999px"]:hover{box-shadow:inset 0 0 0 99px rgba(35,44,18,.07)}
+.krt{color:#232C12;text-decoration:none;display:block;min-width:0;position:relative;border-radius:24px;overflow:hidden;isolation:isolate;height:446px;background:#C9CFA0}
+.krt .ft{position:absolute;inset:0 0 auto;height:66%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.krt .ft img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.krt .tg{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:#FFFFFF;font-size:14px;line-height:1.43;font-weight:500}
+.krt .pa{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:999px;background:#232C12;color:#F4EDE6;display:grid;place-items:center}
+.krt .pa svg{transition:transform .28s cubic-bezier(.2,.8,.2,1);transform:rotate(-45deg)}
+.krt .pn{position:absolute;left:8px;right:8px;bottom:8px;border-radius:18px;background:#FFFFFF;padding:16px 18px 18px}
+.krt .nm{font-size:18px;font-weight:600;line-height:1.334;letter-spacing:-.01em}
+.krt .mt{color:#5E6845;font-size:16px}
+.krt .hg{margin-top:8px;font-size:28px;font-weight:600;line-height:1.143;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.krt .br{height:8px;border-radius:9px;background:#E9E5D8;overflow:hidden;margin-top:14px}
+.krt .br div{height:100%;border-radius:9px;transform-origin:0 50%}
+.krt .kt{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px;line-height:1.43;white-space:nowrap;font-variant-numeric:tabular-nums}
+.krt .ak{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.krt .ak>span{overflow:hidden;min-height:0}
+.krt .ak b{display:flex;align-items:center;justify-content:center;height:48px;margin-top:14px;border-radius:999px;background:#232C12;color:#F4EDE6;font-size:16px;font-weight:500}
+.krt:hover .ft img,.krt:focus-visible .ft img{transform:scale(1.09) translateY(-3%)}
+.krt:hover .pa svg,.krt:focus-visible .pa svg{transform:none}
+.krt:hover .ak,.krt:focus-visible .ak{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1)}
+.krt:focus-visible{outline:3px solid #8D9A56;outline-offset:3px}
+@container (max-width:860px){.krt{height:484px}.krt .ft{height:60%}.krt .ak{grid-template-rows:1fr;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.krt *{transition:none!important;animation:none!important}}
+.f{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums;color:#232C12;background:#FFFFFF;border:1px solid #A7AC8E;border-radius:12px;padding:10px 14px;min-height:48px;font-weight:400}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums;width:100%}
+.t th,.t td{padding:14px 0;font-weight:400;border-bottom:1px solid #E3DECF;text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.t thead th{color:#5E6845;font-size:14px;font-weight:500;padding-top:0}
+.t tbody th{font-weight:600}
+.t tfoot th,.t tfoot td{border-bottom:0;font-weight:600}
+.s{display:inline-block;justify-self:end;padding:3px 11px;font-size:14px;font-weight:500;border-radius:999px;white-space:nowrap;background:#E3E8C8;color:#33401A}
+.kuning{background:#F3E3B5;color:#5A4200}
+.merah{background:#F2D9CF;color:#7D2B14}
+.abu{background:#E8E4D8;color:#4A4A3C}
+@container (max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;padding:12px 20px;gap:0}
+.merek{display:flex;align-items:center;justify-content:space-between}
+.lg{display:none!important}
+.sm{display:flex!important}
+.nav,.siapa{display:none!important}
+.nav.buka{display:flex!important;padding:10px 0 14px}
+.isi{padding:28px 20px 48px;gap:28px}
+.h1{font-size:32px}
+.p{padding:22px 20px}
+}
+.app{}
+.tb{container:tb / inline-size}.tk{container:tk / inline-size}
+@container tb (max-width:640px){
+.t{min-width:0!important;display:block}.t thead{display:none}.t tbody,.t tfoot{display:block}
+.t tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 16px;padding:14px 0;border-bottom:1px solid #E3DECF}
+.t tfoot tr{border-bottom:0}
+.t th,.t td{display:block;padding:0;border:0;white-space:normal;width:auto!important}
+.t th:first-child{flex:1 1 100%;font-size:16px}
+.t [data-l]{flex:1 1 100%;display:flex;justify-content:space-between;gap:16px;text-align:right!important}
+.t [data-l]::before{content:attr(data-l);color:#535E35;font-weight:500}
+}
+@container tk (max-width:480px){
+.t{min-width:0!important;display:block}.t thead{display:none}.t tbody,.t tfoot{display:block}
+.t tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 16px;padding:14px 0;border-bottom:1px solid #E3DECF}
+.t tfoot tr{border-bottom:0}
+.t th,.t td{display:block;padding:0;border:0;white-space:normal;width:auto!important}
+.t th:first-child{flex:1 1 100%;font-size:16px}
+.t [data-l]{flex:1 1 100%;display:flex;justify-content:space-between;gap:16px;text-align:right!important}
+.t [data-l]::before{content:attr(data-l);color:#535E35;font-weight:500}
+}
+.tk .t td{flex:1 1 0}
+@container (max-width:860px){.app{min-height:0!important}.p .fk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}}
+.krop{border-radius:14px;position:relative;aspect-ratio:4/3;overflow:hidden;background:#C9CFA0;touch-action:none;user-select:none}
+.krop:focus-visible{outline:3px solid #8D9A56;outline-offset:2px}
+.krop img{display:block;width:100%;height:100%;pointer-events:none}
+.krop img[style*=contain],.fc[style*=contain]{box-sizing:border-box;padding:6%}
+.rata .krop{border-radius:0}
+@container (max-width:860px){.bnd{background:rgba(24,31,12,.62)!important}}
+.pilihf{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#E4DFCC;color:#232C12;cursor:pointer}
+.pilihf:focus-within,.slot:focus-within{outline:3px solid #8D9A56;outline-offset:2px}
+.syarat{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:7px}
+.kosongf{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box}
+.grafik{position:relative;height:430px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:end;border-bottom:2px solid #232C12}
+.ket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:16px}
+.kol{position:relative;transition:height .3s;box-sizing:border-box;border:1.5px dashed #A9AE85;border-bottom:0;background:#F6F2E9}
+.air{position:absolute;left:-1.5px;right:-1.5px;bottom:0;transition:height .3s}
+.garis{position:absolute;left:0;right:0;border-top:2px solid #B4472A;transition:bottom .3s;pointer-events:none}
+.rel{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.rel::-webkit-slider-runnable-track{height:6px;background:#C9CFA0}
+.rel::-moz-range-track{height:6px;background:#C9CFA0}
+.rel::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#232C12;border:0}
+.rel::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#232C12;border:0}
+.rel:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){.kol,.air,.garis{transition:none}}
+@container (max-width:860px){.grafik{height:240px;gap:0 14px}.ket{gap:0 14px}}
+
+</style>
+</helmet>
+<div class="k" style="background: #F4EDE6; color: #232C12; font-family: 'Host Grotesk', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5">
+<div class="app" style="min-height: 900px">
+<aside class="side"><div class="merek"><span class="lg" style="display: block; padding: 0 14px"><img src="../aset/logo/panenata-di-hijau.svg" alt="panenata" width="150" height="32"></span><span class="sm"><img src="../aset/logo/nn-di-hijau.svg" alt="panenata" width="34" height="40"></span><button class="sm" type="button" onClick="{{ bukaNav }}" aria-label="{{ labelNav }}" aria-expanded="{{ nav }}" style="font: inherit; border: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 50%; background: rgba(244, 237, 230, .16); color: #F4EDE6; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="{{ ikonNav }}"></path></svg></button></div>
+<nav class="{{ navKelas }}" aria-label="Menu pengelola panenata"><a href="12-admin-ringkasan.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M3 9.500L10 3.500l7 6V17H3zM8 17v-5h4v5"></path></svg><span>Ringkasan</span></a><a href="13-admin-petani.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M7.500 9.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 17c0-3 2.500-5 5.500-5s5.500 2 5.500 5M13 4a3 3 0 0 1 0 5.500M15 12.300c1.800.7 3 2.400 3 4.700"></path></svg><span>Petani</span><span class="n">3</span></a><a href="16-admin-pembeli.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M10 10a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3.500 17.500c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500"></path></svg><span>Pembeli</span></a><a href="15-admin-panen.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M4 16C4 8 9 4 17 3.500 17 11.500 13 16 6 15M4 17c1.500-4 4-7 8-9"></path></svg><span>Panen</span><span class="n">1</span></a><a href="17-admin-pembayaran.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M2.500 5h15v10.500h-15zM2.500 8.500h15M5.500 12.500h3"></path></svg><span>Pembayaran</span><span class="n">2</span></a><a href="14-admin-pembagian-kuota.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M3 17V11h4v6M8 17V6h4v11M13 17V3h4v14"></path></svg><span>Pembagian Kuota</span><span class="n">1</span></a><a href="18-admin-laporan.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M5 2.500h7l3.500 3.500v11.500H5zM8 10h5M8 13.500h5"></path></svg><span>Laporan</span></a></nav>
+<div class="siapa" style="border-top: 1px solid #46542A; padding: 18px 14px 0"><div style="font-weight: 600">Admin</div><div style="font-size: 16px; color: #CFD3B4">Pengelola Panenata</div><a href="01-beranda.html" style="display: inline-block; padding: 12px 0; color: #F4EDE6; text-underline-offset: 4px">Keluar</a></div></aside>
+<main class="isi">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px"><div><h1 class="h1">Cabai Merah Keriting</h1><p style="margin: 6px 0 0; color: #5E6845">Pembagian kuota panen Pak Slamet, 12 Jan, Rp20.000/kg</p></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><button type="button" onClick="{{ kunci }}" disabled="{{ terkunci }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; border-radius: 999px; min-height: 48px; background: #232C12; color: #F4EDE6; padding: 0 24px; min-height: 50px">{{ labelKunci }}</button></div></header>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section class="p" style="flex: 999 1 560px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: flex-end; margin-bottom: 18px">
+<div style="flex: none"><label for="timbang" class="r">Hasil timbang</label><div style="font-size: 40px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; margin-top: 6px; min-width: 175px; font-variant-numeric: tabular-nums">{{ hasilA }}<span class="sat">kg</span></div></div>
+<div style="flex: 1 1 260px; min-width: 0"><input id="timbang" class="rel" type="range" min="0" max="120" step="1" value="{{ panen }}" onChange="{{ ubah }}" disabled="{{ terkunci }}"><div class="r" style="display: flex; justify-content: space-between"><span>0 kg</span><span>120 kg dipesan</span></div></div><p role="status" style="flex: 1 1 100%; margin: 0; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px">{{ ketSimulasi }}<sc-if value="{{ simulasi }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ kembali }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; padding: 0">Kembali ke 70 kg</button></sc-if></p>
+</div>
+<div class="grafik" role="img" aria-label="{{ uraian }}"><sc-for list="{{ baris }}" as="b" hint-placeholder-count="3"><div class="kol" style="height: {{ b.tinggi }}"><div class="air" style="height: {{ b.isi }}; background: {{ b.warna }}"></div></div></sc-for>
+<sc-if value="{{ adaBatas }}" hint-placeholder-val="{{ true }}"><div class="garis" style="bottom: {{ posBatas }}"><span style="position: absolute; left: 0; bottom: 6px; background: #FFFFFF; color: #9B3517; font-size: 16px; padding: 2px 6px 2px 0">Batas rata {{ batas }}</span></div></sc-if></div>
+<div class="ket"><sc-for list="{{ baris }}" as="b" hint-placeholder-count="3"><div><div class="r">{{ b.nama }}</div><div style="font-size: clamp(20px, 3cqw, 28px); line-height: 1.2; letter-spacing: -.03em; font-weight: 600; font-variant-numeric: tabular-nums">{{ b.dA }}<span class="sat">kg</span></div><div class="r" style="">{{ b.ket }}</div></div></sc-for></div>
+<p class="r" style="margin: 26px 0 0">Kotak putus-putus adalah pesanan, bagian berwarna adalah yang didapat.</p>
+</section>
+<section class="p" style="flex: 1 1 300px; background: #E3E6CB"><h2 class="h2" style="margin-bottom: 20px">Cara hitungnya</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px"><sc-for list="{{ langkah }}" as="l" hint-placeholder-count="3"><li style="display: grid; grid-template-columns: 30px 1fr; gap: 0 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #46542A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ l.no }}</span><div><strong style="font-weight: 600">{{ l.judul }}</strong><br>{{ l.isi }}</div></li></sc-for></ol>
+<div style="margin-top: 26px; padding-top: 22px; border-top: 1px solid #BEC596"><h2 class="h2" style="font-size: 20px; margin-bottom: 12px">Foto timbangan petani</h2><button type="button" onClick="{{ zum }}" aria-label="{{ lZum }}" style="display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: #46542A"><img src="../aset/foto/timbangan.webp" alt="Foto timbangan dari petani, layarnya menunjukkan 70.0 kg" style="display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 11%; transform: scale({{ skala }}); transition: transform .25s ease"></button><button type="button" onClick="{{ zum }}" style="font: inherit; font-weight: 500; border: 0; cursor: pointer; background: transparent; color: #232C12; min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; padding: 0; margin-top: 4px">{{ lZum }}</button><label style="display: flex; gap: 12px; align-items: flex-start; margin-top: 8px; cursor: pointer"><input type="checkbox" checked="{{ cocok }}" onChange="{{ setCocok }}" disabled="{{ takBisa }}" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: #232C12; flex: none"><span>Angka di foto sama dengan hasil timbang</span></label></div></section>
+</div>
+<section class="p"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin-bottom: 22px"><h2 class="h2">Tagihan pembeli</h2><p role="status" class="r" style="margin: 0">{{ pesan }}</p></div>
+<div class="tb"><table class="t"><thead><tr><th scope="col" style="width: 24%">Pembeli</th><th scope="col" style="width: 12%">Pesan</th><th scope="col" style="width: 12%">Dapat</th><th scope="col" style="width: 17%">Total</th><th scope="col" style="width: 16%">DP masuk</th><th scope="col" style="width: 19%">Sisa bayar</th></tr></thead><tbody><sc-for list="{{ baris }}" as="b" hint-placeholder-count="3"><tr><th scope="row">{{ b.nama }}</th><td data-l="Pesan">{{ b.pesan }}</td><td data-l="Dapat" style="font-weight: 600">{{ b.dapat }}</td><td data-l="Total">{{ b.total }}</td><td data-l="DP masuk">{{ b.dp }}</td><td data-l="Sisa bayar" style="color: {{ b.warnaSisa }}">{{ b.sisa }}</td></tr></sc-for></tbody><tfoot><tr><th scope="row">Jumlah</th><td data-l="Pesan">120 kg</td><td data-l="Dapat">{{ jDapat }}</td><td data-l="Total">{{ jTotal }}</td><td data-l="DP masuk">{{ jDp }}</td><td data-l="Sisa bayar">{{ jSisa }}</td></tr></tfoot></table></div></section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+const rp = (n) => 'Rp' + String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const kg = (n) => String(Math.round(n * 10) / 10).replace('.', ',') + '\u00a0kg';
+const bl = (x) => x.replace('Rp', ''); const ak = (x) => x.split('\u00a0')[0];
+const kerangka = (c) => ({ nav: !!c.state.nav, navKelas: c.state.nav ? 'nav buka' : 'nav', labelNav: c.state.nav ? 'Tutup menu' : 'Buka menu', ikonNav: c.state.nav ? 'M4 4L18 18M18 4L4 18' : 'M2 5H20M2 11H20M2 17H20', bukaNav: () => c.setState({ nav: !c.state.nav }) });
+const PESANAN = [{ nama: 'Bu Rina', d: 100, warna: '#C9CFA0' }, { nama: 'Pak Joko', d: 300, warna: '#8D9A56' }, { nama: 'Pengepul', d: 800, warna: '#46542A' }];
+const HARGA = 20000;
+/* Max-Min Fairness, dihitung dalam satuan 0,1 kg supaya pas */
+function bagi(total) {
+const q = PESANAN.map(() => 0); let sisa = total; let aktif = PESANAN.map((_, i) => i); const catatan = [];
+while (aktif.length && sisa > 0) {
+const jatah = Math.floor(sisa / aktif.length);
+const cukup = aktif.filter((i) => PESANAN[i].d <= jatah);
+const awal = sisa, n = aktif.length;
+if (cukup.length) { cukup.forEach((i) => { q[i] = PESANAN[i].d; sisa -= q[i]; }); aktif = aktif.filter((i) => !cukup.includes(i)); catatan.push({ awal, n, jatah, cukup }); }
+else { let lebih = sisa - jatah * n; aktif.forEach((i) => { q[i] = jatah + (lebih > 0 ? 1 : 0); lebih--; }); catatan.push({ awal, n, jatah, cukup: [], rata: aktif }); sisa = 0; aktif = []; }
+}
+return { q, catatan };
+}
+class Component extends DCLogic {
+state = { nav: false, panen: 70, kunci: false, cocok: false, tegur: false, zum: false };
+renderVals() {
+const { panen, kunci } = this.state; const { q, catatan } = bagi(panen * 10);
+const belum = q.filter((x, i) => x < PESANAN[i].d); const L = belum.length ? Math.max(...belum) : 0;
+const sisaRp = (i) => q[i] / 10 * HARGA - PESANAN[i].d / 10 * HARGA * .3;
+const baris = PESANAN.map((p, i) => ({ nama: p.nama, warna: p.warna, tinggi: p.d / 8.4 + '%', isi: q[i] / p.d * 100 + '%', pesan: kg(p.d / 10), dapat: kg(q[i] / 10), dA: ak(kg(q[i] / 10)), ket: q[i] >= p.d ? 'Terpenuhi semua' : 'dari pesanan ' + kg(p.d / 10), total: rp(q[i] / 10 * HARGA), dp: rp(p.d / 10 * HARGA * .3), sisa: sisaRp(i) < 0 ? 'Kembali ' + rp(-sisaRp(i)) : rp(sisaRp(i)), warnaSisa: sisaRp(i) < 0 ? '#9B3517' : '#232C12' }));
+const jt = q.reduce((a, b) => a + b, 0) / 10; const js = jt * HARGA - 720000;
+const langkah = panen === 0 ? [{ no: 1, judul: 'Gagal panen', isi: 'Semua DP dikembalikan ke pembeli.' }] : catatan.map((c, k) => ({ no: k + 1, judul: (k ? 'Sisa ' : '') + kg(c.awal / 10) + (c.n > 1 ? ' dibagi ' + c.n + ' orang' : ' untuk ' + PESANAN[(c.cukup[0] ?? c.rata[0])].nama), isi: (c.n > 1 ? 'Jatah ' + kg(c.jatah / 10) + ' per orang. ' : '') + (c.cukup.length ? c.cukup.map((i) => PESANAN[i].nama).join(' dan ') + (c.n > 1 ? ' pesan tidak lebih dari itu, jadi dipenuhi semua.' : ' pesan ' + kg(PESANAN[c.cukup[0]].d / 10) + ', dipenuhi semua.') : c.n > 1 ? 'Pesanan mereka lebih besar, jadi dibagi rata.' : 'Pesan ' + kg(PESANAN[c.rata[0]].d / 10) + ', dapat ' + kg(q[c.rata[0]] / 10) + '.') }));
+return { ...kerangka(this), panen: String(panen), hasil: kg(panen), hasilA: ak(kg(panen)), baris, langkah, adaBatas: L > 0, batas: kg(L / 10), posBatas: L / 8.4 + '%',
+uraian: baris.map((b) => b.nama + ' mendapat ' + b.dapat + ' dari ' + b.pesan).join('. '),
+ubah: (e) => this.setState({ panen: Number(e.target.value), cocok: false, tegur: false }), zum: () => this.setState({ zum: !this.state.zum }), skala: this.state.zum ? '4.2' : '1', lZum: this.state.zum ? 'Kecilkan foto' : 'Perbesar angka timbangan', simulasi: panen !== 70, takBisa: kunci || panen !== 70, kembali: () => this.setState({ panen: 70 }), ketSimulasi: kunci ? 'Hasil timbang sudah dikunci.' : panen !== 70 ? 'Ini simulasi, tidak bisa dikunci.' : 'Geser untuk mencoba angka lain.', terkunci: kunci, cocok: this.state.cocok, setCocok: (e) => this.setState({ cocok: e.target.checked, tegur: false }), kunci: () => { if (panen !== 70) return; if (!this.state.cocok) { this.setState({ tegur: true }); return; } this.setState({ kunci: true }); }, buka: () => this.setState({ kunci: false }),
+labelKunci: kunci ? 'Pembagian terkunci' : panen !== 70 ? 'Sedang simulasi' : this.state.tegur ? 'Cocokkan foto dulu' : 'Kunci pembagian', pesan: kunci ? 'Terkunci dan tidak bisa diubah. Batas pelunasan 2 hari.' : 'Setelah dikunci, pembagian tidak bisa diubah',
+jDapat: kg(jt), jTotal: rp(jt * HARGA), jDp: 'Rp720.000', jSisa: js < 0 ? 'Kembali ' + rp(-js) : rp(js) };
+}
+}
+</script>
+</body>
+</html>

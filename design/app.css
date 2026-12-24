@@ -1,0 +1,104 @@
+/* Warna, huruf, dan sudut Panenata. Sumber angka: docs/PRD.md bagian Rancangan tampilan.
+   Pakai nama di sini (bg-krem, text-judul, rounded-kartu), jangan menulis kode warna langsung di Blade. */
+@import 'tailwindcss';
+@import '@fontsource-variable/host-grotesk';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Host Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+    /* Warna */
+    --color-zaitun-tua: #232c12;   /* teks, tombol utama, menu samping */
+    --color-daun-tua: #46542a;     /* kotak gelap, batang kuota terbesar */
+    --color-zaitun: #5f6f30;       /* logo dan tautan */
+    --color-daun-muda: #8d9a56;    /* logo, grafik, tanda fokus. Bukan untuk teks di latar terang */
+    --color-pucuk: #c9cfa0;        /* grafik, latar foto, tombol di atas latar gelap */
+    --color-krem: #f4ede6;         /* latar halaman */
+    --color-hijau-pucat: #e3e6cb;  /* kotak yang ditonjolkan */
+    --color-redup: #5e6845;        /* keterangan */
+    --color-garis: #a7ac8e;        /* tepi isian */
+    --color-bata-tua: #9b3517;     /* tombol hapus, teks peringatan */
+    --color-bata: #b4472a;         /* batas dan grafik peringatan */
+
+    /* Sudut */
+    --radius-kartu: 24px;
+    --radius-kotak: 20px;
+    --radius-foto: 14px;
+    --radius-isian: 12px;
+
+    /* Huruf. Judul mengecil mengikuti layar, teks isi tidak pernah di bawah 16px */
+    --text-tampil: clamp(44px, 7.2vw, 104px);
+    --text-tampil--line-height: 1.04;
+    --text-tampil--letter-spacing: -0.03em;
+    --text-tampil--font-weight: 400;
+    --text-judul-besar: clamp(32px, 3.4vw, 48px);
+    --text-judul-besar--line-height: 1.084;
+    --text-judul-besar--letter-spacing: -0.03em;
+    --text-judul-besar--font-weight: 500;
+    --text-judul: clamp(32px, 2.8vw, 40px);
+    --text-judul--line-height: 1.1;
+    --text-judul--letter-spacing: -0.03em;
+    --text-judul--font-weight: 500;
+    --text-judul-popup: 28px;
+    --text-judul-popup--line-height: 36px;
+    --text-judul-popup--letter-spacing: -0.02em;
+    --text-judul-popup--font-weight: 600;
+    --text-judul-kotak: 20px;
+    --text-judul-kotak--line-height: 28px;
+    --text-judul-kotak--letter-spacing: -0.01em;
+    --text-judul-kotak--font-weight: 600;
+    --text-nama: 18px;
+    --text-nama--line-height: 24px;
+    --text-nama--letter-spacing: -0.01em;
+    --text-nama--font-weight: 600;
+    --text-isi-besar: 18px;
+    --text-isi-besar--line-height: 27px;
+    --text-isi: 16px;
+    --text-isi--line-height: 24px;
+    --text-label: 14px;
+    --text-label--line-height: 20px;
+    --text-angka-besar: 40px;
+    --text-angka-besar--line-height: 44px;
+    --text-angka-besar--letter-spacing: -0.03em;
+    --text-angka-besar--font-weight: 600;
+    --text-angka: 28px;
+    --text-angka--line-height: 32px;
+    --text-angka--letter-spacing: -0.02em;
+    --text-angka--font-weight: 600;
+
+    /* Di bawah lebar ini susunannya berubah jadi versi HP */
+    --breakpoint-laptop: 861px;
+}
+
+@layer base {
+    body {
+        background: var(--color-krem);
+        color: var(--color-zaitun-tua);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-daun-muda);
+        outline-offset: 3px;
+    }
+
+    /* Angka uang dan berat sejajar kalau ditumpuk di tabel */
+    table,
+    .angka {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
