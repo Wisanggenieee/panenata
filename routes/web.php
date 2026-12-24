@@ -3,14 +3,20 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DaftarController;
+use App\Http\Controllers\DetailPanenController;
 use App\Http\Controllers\KomponenController;
 use App\Http\Controllers\MasukController;
+use App\Http\Controllers\Pembeli\PesananController;
 use App\Http\Controllers\Petani\PanenController;
 use App\Http\Controllers\Petani\ProfilController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', BerandaController::class)->name('beranda');
+
+Route::get('/panen/{panen}', [DetailPanenController::class, 'lihat'])->name('panen.detail');
+Route::get('/panen/{panen}/hitung', [DetailPanenController::class, 'hitung'])->middleware('throttle:120,1')->name('panen.hitung');
+Route::post('/panen/{panen}/pesan', [PesananController::class, 'simpan'])->middleware(['auth', 'peran:pembeli', 'throttle:20,1'])->name('panen.pesan');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', BerandaController::class)->defaults('popup', 'masuk')->name('masuk');
@@ -22,7 +28,11 @@ Route::middleware('guest')->group(function () {
 Route::post('/keluar', [MasukController::class, 'keluar'])->middleware('auth')->name('keluar');
 
 Route::middleware(['auth', 'peran:pembeli'])->prefix('pembeli')->name('pembeli.')->group(function () {
-    Route::view('/pesanan', 'pembeli.pesanan')->name('pesanan');
+    Route::controller(PesananController::class)->prefix('pesanan')->group(function () {
+        Route::get('/', 'index')->name('pesanan');
+        Route::get('/{pesanan}', 'lihat')->name('pesanan.lihat');
+        Route::delete('/{pesanan}', 'batal')->name('pesanan.batal');
+    });
 });
 
 Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->group(function () {

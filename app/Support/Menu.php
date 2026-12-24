@@ -49,6 +49,9 @@ class Menu
             Peran::Admin => [
                 'admin.petani' => User::query()->tap(fn ($query) => KelompokPetani::Menunggu->saring($query))->count(),
             ],
+            Peran::Pembeli => [
+                'pembeli.pesanan' => $user->pesanan()->perluDibayar()->count(),
+            ],
             default => [],
         };
     }

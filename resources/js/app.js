@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import { contohPembagian, geserKartu, latarSawah, penutup } from './beranda';
 import formPanen from './form-panen';
+import formPesan from './form-pesan';
 import kelengkapan from './kelengkapan';
 import pilihFoto from './pilih-foto';
 
@@ -8,6 +9,7 @@ window.Alpine = Alpine;
 Alpine.data('pilihFoto', pilihFoto);
 Alpine.data('kelengkapan', kelengkapan);
 Alpine.data('formPanen', formPanen);
+Alpine.data('formPesan', formPesan);
 Alpine.data('latarSawah', latarSawah);
 Alpine.data('geserKartu', geserKartu);
 Alpine.data('contohPembagian', contohPembagian);

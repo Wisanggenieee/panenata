@@ -3,9 +3,13 @@
 namespace App\Models;
 
 use App\Enums\StatusPesanan;
+use App\Services\HitungTagihan;
+use App\Support\Berat;
 use Database\Factories\PesananFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -39,6 +43,47 @@ class Pesanan extends Model
     public function pembayaran(): HasMany
     {
         return $this->hasMany(Pembayaran::class);
+    }
+
+    /** Yang menunggu dibayar pembelinya dan batas waktunya belum lewat. */
+    #[Scope]
+    protected function perluDibayar(Builder $query): void
+    {
+        $query->whereIn('status', [StatusPesanan::MenungguDp, StatusPesanan::KuotaDibagi])->where('batas_bayar', '>', now());
+    }
+
+    #[Scope]
+    protected function berjalan(Builder $query): void
+    {
+        $query->whereIn('status', StatusPesanan::berjalan());
+    }
+
+    public function bisaDibayar(): bool
+    {
+        return in_array($this->status, [StatusPesanan::MenungguDp, StatusPesanan::KuotaDibagi], true)
+            && $this->batas_bayar?->isFuture() === true;
+    }
+
+    /** Dihitung dari jatah kalau kuotanya sudah dibagi, dari jumlah pesanan kalau belum. */
+    public function total(): int
+    {
+        return HitungTagihan::total(Berat::keOns($this->jatah_kg ?? $this->jumlah_kg), $this->harga);
+    }
+
+    public function dp(): int
+    {
+        return HitungTagihan::dp(Berat::keOns($this->jumlah_kg), $this->harga);
+    }
+
+    public function sisaBayar(): int
+    {
+        return HitungTagihan::sisaBayar(Berat::keOns($this->jumlah_kg), Berat::keOns($this->jatah_kg ?? $this->jumlah_kg), $this->harga);
+    }
+
+    /** Yang harus dibayar sekarang: DP dulu, sisanya setelah kuota dibagi. */
+    public function tagihan(): int
+    {
+        return $this->status === StatusPesanan::MenungguDp ? $this->dp() : $this->sisaBayar();
     }
 
     /** @return array<string, string> */

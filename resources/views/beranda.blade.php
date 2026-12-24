@@ -56,7 +56,7 @@
         @else
             <div x-ref="jalur" x-on:pointerdown="pegang" x-on:pointermove="tarik" x-on:pointerup="tahan = null" x-on:pointerleave="tahan = null" x-on:click.capture="klik" x-on:dragstart.prevent class="jalur scroll-px-5 px-5 laptop:mx-12 laptop:scroll-px-0 laptop:px-0">
                 @foreach ($daftar as $panen)
-                    <x-kartu-panen :$panen :dipesan="$panen->dipesan" href="#panen" style="--ke: {{ $loop->index }}" />
+                    <x-kartu-panen :$panen :dipesan="$panen->dipesan" :href="route('panen.detail', $panen)" style="--ke: {{ $loop->index }}" />
                 @endforeach
             </div>
         @endif

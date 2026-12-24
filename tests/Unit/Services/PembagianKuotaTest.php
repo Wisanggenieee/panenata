@@ -84,8 +84,19 @@ class PembagianKuotaTest extends TestCase
 
     public function test_perkiraan_jatah_pesanan_baru(): void
     {
-        $this->assertSame(300, PembagianKuota::perkiraanJatah(700, [100, 300], 800));
-        $this->assertSame(50, PembagianKuota::perkiraanJatah(700, [], 50));
+        $this->assertSame(300, PembagianKuota::perkiraanJatah(700, [100, 300], [1, 2], 800, 3));
+        $this->assertSame(50, PembagianKuota::perkiraanJatah(700, [], [], 50, 3));
+        // Orang yang sama memesan lagi: jatahnya digabung, bukan dapat bagian baru.
+        $this->assertSame(200, PembagianKuota::perkiraanJatah(700, [100, 300], [3, 2], 800, 3) - 100);
+    }
+
+    public function test_memecah_pesanan_tidak_menambah_jatah(): void
+    {
+        $sekali = PembagianKuota::bagiPerOrang(700, ['a' => 100, 'b' => 300, 'c' => 800], ['a' => 1, 'b' => 2, 'c' => 3]);
+        $this->assertSame(['a' => 100, 'b' => 300, 'c' => 300], $sekali);
+
+        $dipecah = PembagianKuota::bagiPerOrang(700, ['a' => 100, 'b' => 300, 'c1' => 400, 'c2' => 400], ['a' => 1, 'b' => 2, 'c1' => 3, 'c2' => 3]);
+        $this->assertSame(['a' => 100, 'b' => 300, 'c1' => 150, 'c2' => 150], $dipecah);
     }
 
     public function test_tagihan_contoh_cabai_di_prd(): void

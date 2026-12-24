@@ -34,14 +34,38 @@ class PembagianKuota
     }
 
     /**
+     * Membagi per orang, bukan per pesanan. Tanpa ini, orang yang memecah pesanan 80 kg
+     * menjadi 8 kali 10 kg akan dianggap 8 pembeli kecil dan dapat lebih banyak.
+     *
+     * @param  array<int|string, int>  $pesanan  Berat tiap pesanan dalam ons, urut dari yang lebih dulu
+     * @param  array<int|string, int>  $pemesan  Nomor pembeli tiap pesanan, dengan kunci yang sama
+     * @return array<int|string, int> Jatah tiap pesanan dalam ons
+     */
+    public static function bagiPerOrang(int $hasil, array $pesanan, array $pemesan): array
+    {
+        $milik = [];
+
+        foreach ($pesanan as $kunci => $dipesan) {
+            $milik[$pemesan[$kunci]][$kunci] = $dipesan;
+        }
+
+        $jatah = $pesanan;
+
+        foreach (self::bagi($hasil, array_map(array_sum(...), $milik)) as $orang => $jatahOrang) {
+            $jatah = array_replace($jatah, self::bagi($jatahOrang, $milik[$orang]));
+        }
+
+        return $jatah;
+    }
+
+    /**
      * Jatah untuk pesanan yang baru mau dibuat, kalau hasilnya sama dengan perkiraan petani.
      *
-     * @param  array<int|string, int>  $pesananLain  Dalam ons
+     * @param  array<int|string, int>  $pesanan  Pesanan yang sudah ada, dalam ons
+     * @param  array<int|string, int>  $pemesan  Nomor pembeli tiap pesanan
      */
-    public static function perkiraanJatah(int $perkiraan, array $pesananLain, int $pesananBaru): int
+    public static function perkiraanJatah(int $perkiraan, array $pesanan, array $pemesan, int $dipesan, int $pembeli): int
     {
-        $jatah = self::bagi($perkiraan, [...array_values($pesananLain), $pesananBaru]);
-
-        return end($jatah);
+        return self::bagiPerOrang($perkiraan, $pesanan + ['baru' => $dipesan], $pemesan + ['baru' => $pembeli])['baru'];
     }
 }

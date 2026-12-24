@@ -10,6 +10,12 @@ use Illuminate\Auth\Access\Response;
 /** Tidak ada pengecualian untuk admin: harga hanya milik petaninya (AB-01). */
 class PanenPolicy
 {
+    /** Panen yang disembunyikan admin atau milik petani nonaktif dianggap tidak ada. */
+    public function view(?User $user, Panen $panen): Response
+    {
+        return $panen->tampil && $panen->petani->aktif() ? Response::allow() : Response::denyAsNotFound();
+    }
+
     /** U-13: petani yang belum disetujui tidak bisa membuka panen. */
     public function create(User $user): bool
     {
