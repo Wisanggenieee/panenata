@@ -11,6 +11,8 @@ use App\Http\Controllers\Pembeli\BayarController;
 use App\Http\Controllers\Pembeli\PesananController;
 use App\Http\Controllers\Petani\PanenController;
 use App\Http\Controllers\Petani\ProfilController;
+use App\Http\Controllers\Petani\RingkasanController;
+use App\Http\Controllers\Petani\TimbangController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
 
@@ -42,7 +44,7 @@ Route::middleware(['auth', 'peran:pembeli'])->prefix('pembeli')->name('pembeli.'
 });
 
 Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->group(function () {
-    Route::view('/', 'petani.ringkasan')->name('ringkasan');
+    Route::get('/', RingkasanController::class)->name('ringkasan');
     Route::get('/profil', [ProfilController::class, 'lihat'])->name('profil');
     Route::post('/profil', [ProfilController::class, 'simpan']);
 
@@ -53,6 +55,7 @@ Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->
         Route::get('/{panen}/ubah', 'ubah')->name('panen.ubah');
         Route::put('/{panen}/ubah', 'perbarui');
         Route::delete('/{panen}', 'hapus')->name('panen.hapus');
+        Route::post('/{panen}/timbang', TimbangController::class)->name('panen.timbang');
         Route::post('/{panen}/batal', 'ajukanBatal')->name('panen.batal');
         Route::delete('/{panen}/batal', 'tarikBatal');
     });
@@ -67,6 +70,12 @@ Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->gro
         Route::post('/{petani}/tolak', 'tolak')->name('petani.tolak');
         Route::post('/{petani}/nonaktifkan', 'nonaktifkan')->name('petani.nonaktifkan');
         Route::post('/{petani}/aktifkan', 'aktifkan')->name('petani.aktifkan');
+    });
+
+    Route::controller(Admin\KuotaController::class)->prefix('kuota')->group(function () {
+        Route::get('/', 'index')->name('kuota');
+        Route::get('/{panen}', 'lihat')->name('kuota.lihat');
+        Route::post('/{panen}/kunci', 'kunci')->name('kuota.kunci');
     });
 });
 

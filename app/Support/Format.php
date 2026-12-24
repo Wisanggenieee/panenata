@@ -40,6 +40,17 @@ class Format
         return $tanggal->locale('id')->translatedFormat('j M');
     }
 
+    /** Selamat pagi, siang, sore, atau malam. */
+    public static function salam(): string
+    {
+        return 'Selamat '.match (true) {
+            now()->hour < 11 => 'pagi',
+            now()->hour < 15 => 'siang',
+            now()->hour < 18 => 'sore',
+            default => 'malam',
+        };
+    }
+
     /** "15 Jan, 10.20", untuk batas waktu. */
     public static function tanggalJam(CarbonInterface $tanggal): string
     {

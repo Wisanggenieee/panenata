@@ -4,6 +4,8 @@ namespace App\Support;
 
 use App\Enums\KelompokPetani;
 use App\Enums\Peran;
+use App\Enums\StatusPanen;
+use App\Models\Panen;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -48,11 +50,14 @@ class Menu
         return match ($user->peran) {
             Peran::Admin => [
                 'admin.petani' => User::query()->tap(fn ($query) => KelompokPetani::Menunggu->saring($query))->count(),
+                'admin.kuota' => Panen::where('status', StatusPanen::Ditimbang)->count(),
             ],
             Peran::Pembeli => [
                 'pembeli.pesanan' => $user->pesanan()->perluDibayar()->count(),
             ],
-            default => [],
+            Peran::Petani => [
+                'petani.ringkasan' => $user->panen()->perluDitimbang()->count(),
+            ],
         };
     }
 

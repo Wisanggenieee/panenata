@@ -147,13 +147,14 @@
         font-weight: 500;
     }
 
-    .tabel tbody th {
+    .tabel tbody th,
+    .tabel tfoot :is(th, td) {
         font-weight: 600;
     }
 
     @container (max-width: 560px) {
         .tabel,
-        .tabel tbody {
+        .tabel :is(tbody, tfoot) {
             display: block;
         }
 
@@ -166,18 +167,18 @@
             clip-path: inset(50%);
         }
 
-        .tabel tbody tr {
+        .tabel :is(tbody, tfoot) tr {
             display: grid;
             gap: 4px;
             padding: 14px 0;
             border-bottom: 1px solid var(--color-garis-halus);
         }
 
-        .tabel tbody tr:first-child {
+        .tabel :is(tbody, tfoot) tr:first-child {
             padding-top: 0;
         }
 
-        .tabel tbody :is(th, td) {
+        .tabel :is(tbody, tfoot) :is(th, td) {
             display: flex;
             justify-content: space-between;
             gap: 16px;
@@ -187,7 +188,7 @@
             white-space: normal;
         }
 
-        .tabel tbody td[data-label]::before {
+        .tabel :is(tbody, tfoot) td[data-label]::before {
             content: attr(data-label);
             color: var(--color-redup);
         }

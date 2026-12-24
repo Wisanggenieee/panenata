@@ -74,10 +74,24 @@ class Panen extends Model
         return $this->status === StatusPanen::Dibuka && $this->tanggal_panen->lte(today());
     }
 
+    /** Yang menunggu petani menimbang: hari panennya sudah tiba dan ada yang sudah membayar DP. */
+    #[Scope]
+    protected function perluDitimbang(Builder $query): void
+    {
+        $query->where('status', StatusPanen::Dibuka)
+            ->whereDate('tanggal_panen', '<=', today())
+            ->whereRelation('pesanan', 'status', StatusPesanan::DpDiterima);
+    }
+
     /** @return list<string> Alamat web semua foto. Yang pertama menjadi sampul. */
     public function urlFoto(): array
     {
         return array_map(fn (string $lokasi) => Storage::disk('public')->url($lokasi), $this->foto ?? []);
+    }
+
+    public function urlFotoTimbangan(): ?string
+    {
+        return $this->foto_timbangan ? Storage::disk('public')->url($this->foto_timbangan) : null;
     }
 
     /** @return array<string, string> */

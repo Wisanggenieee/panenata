@@ -1,7 +1,6 @@
 @php
     use App\Enums\StatusPanen;
     use App\Enums\StatusPesanan;
-    
     use App\Support\Format;
 
     $boleh = auth()->user()->can('create', App\Models\Panen::class);
@@ -43,11 +42,7 @@
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
                             <h2 class="text-judul-kotak">{{ $panen->nama }}</h2>
-                            @if ($panen->siapDitimbang())
-                                <x-status warna="kuning">Siap ditimbang</x-status>
-                            @else
-                                <x-status :status="$panen->status" />
-                            @endif
+                            <x-status-panen :$panen />
                         </div>
                         <x-fakta class="mt-2.5">
                             <div><dt>Harga</dt><dd>{{ Format::rupiah($panen->harga) }}<span class="font-normal text-redup">/kg</span></dd></div>
@@ -60,6 +55,9 @@
                         <p class="mt-3 text-redup">{{ $keterangan }}</p>
                     </div>
                     <div class="col-span-full flex flex-wrap items-center gap-x-2.5 gap-y-1 laptop:col-span-1 laptop:min-w-[170px] laptop:flex-col laptop:items-end">
+                        @can('timbang', $panen)
+                            <x-tombol :jenis="$panen->siapDitimbang() ? 'utama' : 'kedua'" :href="route('petani.ringkasan', ['panen' => $panen])">{{ $panen->siapDitimbang() ? 'Input timbangan' : 'Ubah timbangan' }}</x-tombol>
+                        @endcan
                         @can('update', $panen)
                             <x-tombol jenis="kedua" :href="route('petani.panen.ubah', $panen)">Ubah</x-tombol>
                         @endcan

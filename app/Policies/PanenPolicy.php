@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\StatusPanen;
+use App\Enums\StatusPesanan;
 use App\Models\Panen;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -30,6 +31,14 @@ class PanenPolicy
     public function delete(User $user, Panen $panen): Response
     {
         return $this->belumDipesan($user, $panen, 'dihapus');
+    }
+
+    /** Hasil timbang boleh diperbaiki selama admin belum mengunci pembagiannya. */
+    public function timbang(User $user, Panen $panen): bool
+    {
+        return $this->pemilik($user, $panen)
+            && ($panen->siapDitimbang() || $panen->status === StatusPanen::Ditimbang)
+            && $panen->pesanan()->where('status', StatusPesanan::DpDiterima)->exists();
     }
 
     public function ajukanBatal(User $user, Panen $panen): bool

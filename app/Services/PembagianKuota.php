@@ -59,6 +59,34 @@ class PembagianKuota
     }
 
     /**
+     * Cerita pembagiannya putaran demi putaran, untuk ditunjukkan ke admin.
+     * Tiap putaran memenuhi semua pesanan yang tidak lebih besar dari jatah ratanya.
+     *
+     * @param  array<int|string, int>  $pesanan  Berat tiap orang dalam ons
+     * @return list<array{awal: int, rata: int, cukup: list<int|string>, belum: list<int|string>}>
+     */
+    public static function langkah(int $hasil, array $pesanan): array
+    {
+        $langkah = [];
+
+        while ($pesanan && $hasil > 0) {
+            $rata = intdiv($hasil, count($pesanan));
+            $cukup = array_filter($pesanan, fn (int $dipesan) => $dipesan <= $rata);
+            $belum = array_diff_key($pesanan, $cukup);
+            $langkah[] = ['awal' => $hasil, 'rata' => $rata, 'cukup' => array_keys($cukup), 'belum' => array_keys($belum)];
+
+            if (! $cukup) {
+                break;
+            }
+
+            $hasil -= array_sum($cukup);
+            $pesanan = $belum;
+        }
+
+        return $langkah;
+    }
+
+    /**
      * Jatah untuk pesanan yang baru mau dibuat, kalau hasilnya sama dengan perkiraan petani.
      *
      * @param  array<int|string, int>  $pesanan  Pesanan yang sudah ada, dalam ons

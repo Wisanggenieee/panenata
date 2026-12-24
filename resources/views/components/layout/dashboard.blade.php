@@ -45,6 +45,10 @@
         </aside>
 
         <main id="isi" class="flex min-w-0 grow flex-col gap-7 px-5 pt-7 pb-12 laptop:gap-9 laptop:px-12 laptop:pt-10 laptop:pb-14">
+            {{-- Slot kepala menggantikan judul biasa, dipakai di Ringkasan petani. --}}
+            @isset($kepala)
+                {{ $kepala }}
+            @else
             <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-[18px]">
                 <div>
                     {{ $kembali ?? '' }}
@@ -55,6 +59,7 @@
                 </div>
                 {{ $aksi ?? '' }}
             </header>
+            @endisset
 
             @session('berhasil')
                 <x-pesan>{{ $value }}</x-pesan>
