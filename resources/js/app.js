@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import { contohPembagian, geserKartu, latarSawah, penutup } from './beranda';
 import formPanen from './form-panen';
 import kelengkapan from './kelengkapan';
 import pilihFoto from './pilih-foto';
@@ -7,6 +8,10 @@ window.Alpine = Alpine;
 Alpine.data('pilihFoto', pilihFoto);
 Alpine.data('kelengkapan', kelengkapan);
 Alpine.data('formPanen', formPanen);
+Alpine.data('latarSawah', latarSawah);
+Alpine.data('geserKartu', geserKartu);
+Alpine.data('contohPembagian', contohPembagian);
+Alpine.data('penutup', penutup);
 Alpine.start();
 
 // Popup memakai <dialog> bawaan browser: Esc menutupnya dan fokus kembali ke tombol pembuka.
@@ -20,6 +25,11 @@ document.addEventListener('click', (kejadian) => {
         kejadian.preventDefault();
         pembuka.closest('dialog')?.close();
         popup.showModal();
+
+        // "Daftar jadi petani" langsung mencentang pilihan petani di formnya.
+        if (pembuka.dataset.peran) {
+            popup.querySelector('[name="peran"]').checked = true;
+        }
     }
 
     // Isi popup ada di dalam kotak lain, jadi yang kena langsung di <dialog> pasti latar gelapnya.

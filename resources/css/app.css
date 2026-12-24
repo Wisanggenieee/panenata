@@ -2,6 +2,7 @@
    Pakai nama di sini (bg-krem, text-judul, rounded-kartu), jangan menulis kode warna langsung di Blade. */
 @import 'tailwindcss';
 @import '@fontsource-variable/host-grotesk';
+@import './beranda.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -27,6 +28,7 @@
     --color-garis-halus: #e3decf;  /* garis antar baris */
     --color-garis-pucat: #c5cb9f;  /* garis di kotak hijau pucat */
     --color-alur: #e9e5d8;         /* latar batang kuota */
+    --color-tanah: #1b220e;       /* bagian paling bawah Beranda */
     --color-teks-menu: #cfd3b4;    /* tulisan redup di atas hijau tua */
 
     /* Label status: latar dan tulisannya */

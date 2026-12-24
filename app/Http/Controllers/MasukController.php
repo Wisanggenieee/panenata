@@ -9,16 +9,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 
 class MasukController extends Controller
 {
-    /** Alamat /masuk menampilkan Beranda dengan popup masuk terbuka. */
-    public function form(): View
-    {
-        return view('beranda', ['popup' => 'masuk']);
-    }
-
     public function masuk(MasukRequest $request): RedirectResponse
     {
         // Pemeriksaan aktif baru jalan setelah password terbukti benar.

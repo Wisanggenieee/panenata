@@ -1,0 +1,355 @@
+/* Gambar dan gerakan khusus Beranda. Sumber: design/kode/01-beranda.html dan PRD bagian Gerakan.
+   Semua gerakan mati sendiri lewat prefers-reduced-motion di app.css. */
+@layer components {
+    /* Latar sawah diam di tempat, isi halaman bergulir di atasnya */
+    .beranda-latar,
+    .beranda-atas {
+        --tinggi: 780px;
+        height: var(--tinggi);
+    }
+
+    .beranda-latar {
+        position: sticky;
+        top: 0;
+        overflow: hidden;
+        background: #3c4a20;
+    }
+
+    .beranda-atas {
+        position: relative;
+        z-index: 1;
+        margin-top: calc(-1 * var(--tinggi));
+    }
+
+    /* Tiap lapis bergeser sedikit mengikuti kursor. --px dan --py diisi latarSawah() */
+    .lapis {
+        position: absolute;
+        inset: -2%;
+        pointer-events: none;
+        transform: translate3d(calc(var(--px, 0) * var(--jauh-x)), calc(var(--py, 0) * var(--jauh-y)), 0);
+    }
+
+    .lapis-jauh {
+        --jauh-x: -7px;
+        --jauh-y: -4px;
+    }
+
+    .lapis-tengah {
+        --jauh-x: 5px;
+        --jauh-y: 3px;
+    }
+
+    .lapis-dekat {
+        --jauh-x: 14px;
+        --jauh-y: 7px;
+    }
+
+    .foto-sawah {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 55% 100%;
+    }
+
+    .foto-petani {
+        position: absolute;
+        right: 50%;
+        bottom: 9%;
+        width: auto;
+        max-width: none;
+        height: 39%;
+        transform: translateX(50%);
+        filter: brightness(0.9) contrast(1.02) saturate(0.92) drop-shadow(-14px 10px 14px rgb(20 26 8 / 0.35));
+    }
+
+    .awan {
+        --lebar: max(100vw, 1100px);
+        position: absolute;
+        left: 0;
+        width: calc(2 * var(--lebar));
+        height: calc(var(--lebar) / 4);
+        background-size: 50% 100%;
+        background-repeat: repeat-x;
+        animation: layang 150s linear infinite;
+    }
+
+    .awan-1 {
+        top: 26%;
+        filter: saturate(0.25) brightness(1.12);
+    }
+
+    .awan-2 {
+        top: 42%;
+        filter: saturate(0.25) brightness(1.12);
+        animation-duration: 85s;
+    }
+
+    /* Awan di batas foto sawah dan latar krem */
+    .awan-tepi {
+        position: absolute;
+        inset-inline: 0;
+        bottom: calc(100% - 2px);
+        height: calc(max(100vw, 1100px) / 8);
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .awan-tepi .awan {
+        top: 0;
+        height: 100%;
+        animation-duration: 110s;
+    }
+
+    /* Bayangan gelap supaya tulisan terbaca di atas foto */
+    .bayangan-atas {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(30 38 16 / 0.88) 0%, rgb(30 38 16 / 0.74) 44%, rgb(30 38 16 / 0.06) 66%);
+    }
+
+    @variant laptop {
+        .beranda-latar,
+        .beranda-atas {
+            --tinggi: clamp(690px, 100vh, max(820px, 57vw));
+        }
+
+        .foto-sawah {
+            object-position: 60% 100%;
+        }
+
+        .foto-petani {
+            right: 24%;
+            bottom: 7%;
+            height: 50%;
+            transform: none;
+        }
+
+        .awan-1 {
+            top: 18%;
+        }
+
+        .awan-2 {
+            top: 36%;
+        }
+
+        .bayangan-atas {
+            background:
+                linear-gradient(180deg, rgb(30 38 16 / 0.5) 0%, rgb(30 38 16 / 0) 26%),
+                radial-gradient(92% 52% at 12% 24%, rgb(26 34 16 / 0.66) 0%, rgb(26 34 16 / 0.52) 50%, rgb(26 34 16 / 0) 100%),
+                radial-gradient(56% 58% at 0% 92%, rgb(30 38 16 / 0.84) 0%, rgb(30 38 16 / 0.64) 48%, rgb(30 38 16 / 0) 100%);
+        }
+    }
+
+    /* Judul muncul kata demi kata */
+    .kata {
+        display: inline-block;
+        animation: kata 700ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(80ms + var(--ke) * 70ms) backwards;
+    }
+
+    /* Barisan kartu yang digeser */
+    .jalur {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        cursor: grab;
+        user-select: none;
+    }
+
+    .jalur:active {
+        cursor: grabbing;
+    }
+
+    .jalur > * {
+        flex: 0 0 min(290px, 76vw);
+    }
+
+    @variant laptop {
+        .jalur {
+            gap: 24px;
+        }
+
+        .jalur > * {
+            flex-basis: calc((100% - 48px) / 3);
+        }
+    }
+
+    @variant xl {
+        .jalur > * {
+            flex-basis: calc((100% - 72px) / 4);
+        }
+    }
+
+    /* Kelas "masuk" ditambah sekali saat kartunya pertama terlihat */
+    .jalur.masuk > * {
+        animation: naik 600ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(min(var(--ke), 4) * 80ms) backwards;
+    }
+
+    .jalur.masuk [data-isi-kuota] {
+        transform-origin: 0 50%;
+        animation: penuh 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms backwards;
+    }
+
+    /* Langkah pesan: fotonya bertumpuk, hanya satu yang terlihat */
+    .foto-langkah {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.06);
+        transition:
+            opacity 450ms ease,
+            transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .foto-langkah.aktif {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Penggeser hasil timbang. --isi adalah bagian yang terisi */
+    .penggeser {
+        width: 100%;
+        height: 44px;
+        appearance: none;
+        background: none;
+        cursor: grab;
+    }
+
+    .penggeser:active {
+        cursor: grabbing;
+    }
+
+    .penggeser::-webkit-slider-runnable-track {
+        height: 10px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, var(--color-daun-tua) var(--isi), var(--color-garis-pucat) var(--isi));
+    }
+
+    .penggeser::-moz-range-track {
+        height: 10px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, var(--color-daun-tua) var(--isi), var(--color-garis-pucat) var(--isi));
+    }
+
+    .penggeser::-webkit-slider-thumb {
+        width: 32px;
+        height: 32px;
+        margin-top: -11px;
+        appearance: none;
+        border: 8px solid var(--color-krem);
+        border-radius: 50%;
+        background: var(--color-zaitun-tua);
+        box-shadow: 0 2px 10px rgb(35 44 18 / 0.28);
+    }
+
+    .penggeser::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border: 8px solid var(--color-krem);
+        border-radius: 50%;
+        background: var(--color-zaitun-tua);
+        box-shadow: 0 2px 10px rgb(35 44 18 / 0.28);
+    }
+
+    .batang-pesanan {
+        height: 36px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: repeating-linear-gradient(115deg, var(--color-krem) 0 7px, #e9e7d3 7px 14px);
+    }
+
+    .batang-pesanan > div {
+        height: 100%;
+        transform-origin: 0 50%;
+        transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Penutup: tulisan panenata naik dari balik sawah. --naik dari 0 sampai 1, diisi penutup() */
+    .penutup {
+        position: relative;
+        z-index: 2;
+        height: 640px;
+        overflow: hidden;
+        background: #3c4427;
+    }
+
+    .penutup .foto-sawah {
+        top: auto;
+        bottom: 0;
+        height: 78%;
+        object-position: 74% 100%;
+    }
+
+    .penutup .foto-sawah:first-child {
+        mask-image: linear-gradient(180deg, transparent, #000 34%);
+    }
+
+    .penutup .kabut {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #3c4427 0%, rgb(60 68 39 / 0.86) 26%, rgb(48 56 28 / 0.42) 62%, rgb(48 56 28 / 0) 100%);
+    }
+
+    .penutup .gelap {
+        position: absolute;
+        inset: auto 0 0;
+        height: 34%;
+        background: linear-gradient(180deg, transparent, var(--color-tanah));
+    }
+
+    .penutup .nama-besar {
+        position: absolute;
+        top: 44%;
+        left: 20px;
+        width: calc(100% - 40px);
+        transform: translateY(calc((1 - var(--naik, 1)) * 62%));
+    }
+
+    @variant laptop {
+        .penutup {
+            height: clamp(620px, 62vw, 1080px);
+        }
+
+        .penutup .foto-sawah {
+            height: 86%;
+            object-position: 60% 100%;
+        }
+
+        .penutup .nama-besar {
+            top: 29.5%;
+            left: 48px;
+            width: calc(100% - 96px);
+        }
+    }
+}
+
+@keyframes layang {
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes kata {
+    from {
+        opacity: 0;
+        transform: translateY(0.32em);
+    }
+}
+
+@keyframes naik {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+}
+
+@keyframes penuh {
+    from {
+        transform: scaleX(0);
+    }
+}

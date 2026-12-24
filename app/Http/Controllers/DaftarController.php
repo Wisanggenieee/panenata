@@ -8,16 +8,9 @@ use App\Models\User;
 use App\Support\Menu;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 
 class DaftarController extends Controller
 {
-    /** Alamat /daftar menampilkan Beranda dengan popup daftar terbuka. */
-    public function form(): View
-    {
-        return view('beranda', ['popup' => 'daftar']);
-    }
-
     public function simpan(DaftarRequest $request): RedirectResponse
     {
         $user = new User($request->safe()->only(['name', 'email', 'password']));

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\KomponenController;
 use App\Http\Controllers\MasukController;
@@ -9,12 +10,12 @@ use App\Http\Controllers\Petani\ProfilController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'beranda')->name('beranda');
+Route::get('/', BerandaController::class)->name('beranda');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/masuk', [MasukController::class, 'form'])->name('masuk');
+    Route::get('/masuk', BerandaController::class)->defaults('popup', 'masuk')->name('masuk');
     Route::post('/masuk', [MasukController::class, 'masuk'])->middleware('throttle:masuk');
-    Route::get('/daftar', [DaftarController::class, 'form'])->name('daftar');
+    Route::get('/daftar', BerandaController::class)->defaults('popup', 'daftar')->name('daftar');
     Route::post('/daftar', [DaftarController::class, 'simpan']);
 });
 

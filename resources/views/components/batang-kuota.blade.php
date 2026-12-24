@@ -16,7 +16,7 @@
 
 <div {{ $attributes }}>
     <div class="h-2 overflow-hidden rounded-full bg-alur">
-        <div @class(['h-full rounded-full', 'bg-bata' => $melebihi, 'bg-daun-muda' => ! $melebihi]) style="width: {{ round($persen, 1) }}%"></div>
+        <div data-isi-kuota @class(['h-full rounded-full', 'bg-bata' => $melebihi, 'bg-daun-muda' => ! $melebihi]) style="width: {{ round($persen, 1) }}%"></div>
     </div>
     <div class="angka mt-2 flex flex-wrap justify-between gap-x-2.5 text-label">
         <span data-kartu="kuota">{{ Str::before(App\Support\Format::kg($dipesan), "\u{00A0}") }} dari {{ App\Support\Format::kg($perkiraan) }}</span>
