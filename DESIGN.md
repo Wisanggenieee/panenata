@@ -77,7 +77,7 @@ Kartu panen 24 px, kotak 20 px, foto 14 px, isian 12 px, tombol dan label bulat 
 - **Label status**: hijau berjalan, kuning perlu tindakan, merah batal, abu tidak aktif. Selalu ada tulisannya.
 - **Logo**: `panenata-di-hijau.svg` di atas foto atau hijau, `panenata-di-terang.svg` di latar terang. Di HP memakai `nn-di-hijau.svg`.
 
-Gerakan dan lamanya ada di `docs/PRD.md` bagian Gerakan. Contoh gerakan Beranda ada di skrip `design/kode/01-beranda.html`.
+Gerakan dan lamanya ada di PRD (dokumen aturan projek, tidak ikut di repo) bagian Gerakan. Contoh gerakan Beranda ada di skrip `design/kode/01-beranda.html`.
 
 ## Do's and Don'ts
 

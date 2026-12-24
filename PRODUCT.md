@@ -22,7 +22,7 @@ Pembagian memakai Max-Min Fairness: pesanan kecil dipenuhi dulu, sisanya dibagi 
 
 ## Operating Context
 
-Projek UKK, dijalankan di laptop. Pembayaran memakai Midtrans Sandbox, tanpa uang sungguhan. Aturan lengkap di `docs/PRD.md`.
+Projek UKK, dijalankan di laptop. Pembayaran memakai Midtrans Sandbox, tanpa uang sungguhan. Aturan lengkap di PRD (dokumen aturan projek, tidak ikut di repo).
 
 ## Capabilities and Constraints
 
