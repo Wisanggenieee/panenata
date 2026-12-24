@@ -69,7 +69,8 @@ Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->
 });
 
 Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::view('/', 'admin.ringkasan')->name('ringkasan');
+    Route::get('/', Admin\RingkasanController::class)->name('ringkasan');
+    Route::get('/laporan', Admin\LaporanController::class)->name('laporan');
 
     Route::controller(Admin\PetaniController::class)->prefix('petani')->group(function () {
         Route::get('/', 'index')->name('petani');
