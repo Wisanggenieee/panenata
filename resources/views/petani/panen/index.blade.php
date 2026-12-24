@@ -36,7 +36,7 @@
                     default => 'Alasan: '.$panen->alasan_batal,
                 };
             @endphp
-            <x-kotak x-data="{ panel: '{{ $errors->hasBag('batal'.$panen->id) ? 'batal' : '' }}' }">
+            <x-kotak x-data="{ panel: '{{ $errors->hasBag('batal'.$panen->id) ? 'batal' : ($errors->hasBag('serah'.$panen->id) ? 'serah' : '') }}' }">
                 <article class="grid grid-cols-[104px_minmax(0,1fr)] items-start gap-x-4 gap-y-3.5 laptop:grid-cols-[176px_minmax(0,1fr)_auto] laptop:gap-x-[26px]">
                     <img src="{{ $panen->urlFoto()[0] }}" alt="Foto {{ $panen->nama }}" loading="lazy" class="aspect-4/3 w-full rounded-isian bg-pucuk object-cover">
                     <div class="min-w-0">
@@ -57,6 +57,9 @@
                     <div class="col-span-full flex flex-wrap items-center gap-x-2.5 gap-y-1 laptop:col-span-1 laptop:min-w-[170px] laptop:flex-col laptop:items-end">
                         @can('timbang', $panen)
                             <x-tombol :jenis="$panen->siapDitimbang() ? 'utama' : 'kedua'" :href="route('petani.ringkasan', ['panen' => $panen])">{{ $panen->siapDitimbang() ? 'Input timbangan' : 'Ubah timbangan' }}</x-tombol>
+                        @endcan
+                        @can('serahkan', $panen)
+                            <x-tombol type="button" x-on:click="panel = panel === 'serah' ? '' : 'serah'" x-bind:aria-expanded="panel === 'serah'">Serahkan panen</x-tombol>
                         @endcan
                         @can('update', $panen)
                             <x-tombol jenis="kedua" :href="route('petani.panen.ubah', $panen)">Ubah</x-tombol>
@@ -88,6 +91,17 @@
                         </li>
                     @endforeach
                 </ul>
+
+                @can('serahkan', $panen)
+                    <form x-show="panel === 'serah'" x-cloak method="POST" action="{{ route('petani.panen.serahkan', $panen) }}" novalidate class="mt-5 rounded-foto bg-krem px-4 py-[18px] laptop:px-6">
+                        @csrf
+                        <x-isian nama="kode" :id="'kode-'.$panen->id" :kantong="'serah'.$panen->id" label="Kode ambil dari nota pembeli" inputmode="numeric" maxlength="4" autocomplete="off" class="max-w-[280px] [&_input]:text-angka [&_input]:tracking-[.12em]" />
+                        <div class="mt-4 flex flex-wrap gap-2.5">
+                            <x-tombol>Serahkan</x-tombol>
+                            <x-tombol type="button" jenis="ringan" x-on:click="panel = ''">Tutup</x-tombol>
+                        </div>
+                    </form>
+                @endcan
 
                 @can('delete', $panen)
                     <div x-show="panel === 'hapus'" x-cloak class="mt-5 rounded-foto bg-krem px-4 py-[18px] laptop:px-6">

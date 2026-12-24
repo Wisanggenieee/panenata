@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\JenisPembayaran;
 use App\Enums\StatusPesanan;
 use App\Services\HitungTagihan;
 use App\Support\Berat;
@@ -43,6 +44,12 @@ class Pesanan extends Model
     public function pembayaran(): HasMany
     {
         return $this->hasMany(Pembayaran::class);
+    }
+
+    /** Uang yang harus kembali ke pembeli, sudah ditransfer atau belum. */
+    public function pengembalian(): HasMany
+    {
+        return $this->pembayaran()->where('jenis', JenisPembayaran::Pengembalian);
     }
 
     /** Yang menunggu dibayar pembelinya dan batas waktunya belum lewat. */

@@ -25,6 +25,12 @@ enum StatusPesanan: string
         return [...self::berjalan(), self::Diambil, self::Hangus];
     }
 
+    /** @return list<self> Pesanan yang sudah dibayar penuh, jadi punya nota. */
+    public static function bernota(): array
+    {
+        return [self::Lunas, self::Diambil];
+    }
+
     public function label(): string
     {
         return match ($this) {

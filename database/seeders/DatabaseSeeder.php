@@ -125,7 +125,7 @@ class DatabaseSeeder extends Seeder
     private function buatPanenSelesai(): void
     {
         $terong = $this->panen($this->slamet, 'Terong Ungu', 'terong', 8000, -6, ['status' => StatusPanen::MenungguTransfer] + $this->sudahDibagi(30, 5));
-        $this->pesananDiambil($terong, $this->sari, 30);
+        Pembayaran::catatPenyaluran($terong, $this->pesananDiambil($terong, $this->sari, 30));
 
         $tomat = $this->panen($this->wati, 'Tomat', 'tomat', 9000, -30, ['status' => StatusPanen::Selesai] + $this->sudahDibagi(50, 29));
         $masuk = $this->pesananDiambil($tomat, $this->rina, 20) + $this->pesananDiambil($tomat, $this->pengepul, 30);

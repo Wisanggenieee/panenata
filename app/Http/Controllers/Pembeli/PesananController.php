@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Pembeli;
 use App\Enums\StatusPesanan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PesanRequest;
+use App\Http\Requests\RekeningRequest;
 use App\Models\Panen;
 use App\Models\Pesanan;
 use App\Services\PesanPanen;
@@ -40,6 +41,14 @@ class PesananController extends Controller
             ->with('berhasil', 'Pesanan dibuat. Bayar DP dalam 24 jam supaya pesananmu tidak batal.');
     }
 
+    /** AB-08 dan AB-09: rekening tujuan pengembalian DP. */
+    public function rekening(RekeningRequest $request, Pesanan $pesanan): RedirectResponse
+    {
+        $pesanan->update($request->validated());
+
+        return redirect()->route('pembeli.pesanan')->with('berhasil', 'Rekening terkirim. Admin akan mentransfer pengembaliannya.');
+    }
+
     public function batal(Pesanan $pesanan): RedirectResponse
     {
         DB::transaction(function () use ($pesanan) {
@@ -62,7 +71,7 @@ class PesananController extends Controller
             'perluDibayar' => $request->user()->pesanan()->perluDibayar()->count(),
             // Panen yang sudah dihapus tetap ikut, supaya riwayat pembeli tidak hilang.
             'daftar' => $request->user()->pesanan()
-                ->with(['panen' => fn ($query) => $query->withTrashed()->with('petani')])
+                ->with(['panen' => fn ($query) => $query->withTrashed()->with('petani'), 'pengembalian'])
                 ->orderByRaw('status not in ('.implode(',', array_fill(0, count($berjalan), '?')).')', $berjalan)
                 ->latest('id')
                 ->paginate(10),

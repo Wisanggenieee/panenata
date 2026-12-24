@@ -5,7 +5,7 @@
 {{-- hitungan: angka kecil di menu, contoh ['admin.petani' => 3]. Slot aksi: tombol di kanan judul. --}}
 <x-layout.dasar :$judul>
     <div class="laptop:flex">
-        <aside x-data="{ buka: false }" x-on:keydown.escape="buka = false" class="bg-zaitun-tua text-krem laptop:w-[264px] laptop:shrink-0">
+        <aside x-data="{ buka: false }" x-on:keydown.escape="buka = false" class="bg-zaitun-tua text-krem print:hidden laptop:w-[264px] laptop:shrink-0">
             <div class="flex flex-col laptop:sticky laptop:top-0 laptop:h-dvh laptop:gap-[34px] laptop:overflow-y-auto laptop:px-4 laptop:pt-[30px] laptop:pb-6">
                 <div class="flex items-center justify-between px-5 py-3 laptop:px-3.5 laptop:py-0">
                     <a href="{{ route('beranda') }}" aria-label="Beranda Panenata">
@@ -49,7 +49,7 @@
             @isset($kepala)
                 {{ $kepala }}
             @else
-            <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-[18px]">
+            <header class="flex flex-wrap items-end print:hidden justify-between gap-x-8 gap-y-[18px]">
                 <div>
                     {{ $kembali ?? '' }}
                     <h1 class="text-judul">{{ $judul }}</h1>

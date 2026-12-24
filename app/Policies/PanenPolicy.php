@@ -41,6 +41,11 @@ class PanenPolicy
             && $panen->pesanan()->where('status', StatusPesanan::DpDiterima)->exists();
     }
 
+    public function serahkan(User $user, Panen $panen): bool
+    {
+        return $this->pemilik($user, $panen) && $panen->status === StatusPanen::Dibagi;
+    }
+
     public function ajukanBatal(User $user, Panen $panen): bool
     {
         return $this->pemilik($user, $panen) && $panen->status === StatusPanen::Dibuka && $panen->sudahDipesan();

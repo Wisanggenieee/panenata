@@ -28,6 +28,9 @@
                             @if ($pesanan->bisaDibayar())
                                 <x-tombol :href="route('pembeli.pesanan.lihat', $pesanan).'#bayar'">{{ $pesanan->status === StatusPesanan::MenungguDp ? 'Bayar DP' : 'Lunasi' }} {{ Format::rupiah($pesanan->tagihan()) }}</x-tombol>
                             @endif
+                            @can('nota', $pesanan)
+                                <x-tombol jenis="kedua" :href="route('pembeli.nota.lihat', $pesanan)">Lihat nota</x-tombol>
+                            @endcan
                         </div>
 
                         <x-fakta class="mt-[18px]">
@@ -41,6 +44,14 @@
 
                         @if ($pesanan->bisaDibayar())
                             <p class="mt-3.5 font-medium text-status-merah-teks">{{ $pesanan->status === StatusPesanan::MenungguDp ? 'Bayar DP' : 'Lunasi' }} sebelum {{ Format::tanggalJam($pesanan->batas_bayar) }}</p>
+                        @endif
+
+                        @if ($pesanan->status === StatusPesanan::Hangus)
+                            <p class="mt-3.5">Sisa bayar tidak dilunasi sampai batas waktunya, jadi DP hangus dan diteruskan ke petani.</p>
+                        @endif
+
+                        @if ($pesanan->pengembalian->isNotEmpty())
+                            @include('pembeli.pesanan.pengembalian')
                         @endif
 
                         @can('batal', $pesanan)

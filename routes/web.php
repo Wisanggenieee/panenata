@@ -8,10 +8,12 @@ use App\Http\Controllers\KomponenController;
 use App\Http\Controllers\MasukController;
 use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\Pembeli\BayarController;
+use App\Http\Controllers\Pembeli\NotaController;
 use App\Http\Controllers\Pembeli\PesananController;
 use App\Http\Controllers\Petani\PanenController;
 use App\Http\Controllers\Petani\ProfilController;
 use App\Http\Controllers\Petani\RingkasanController;
+use App\Http\Controllers\Petani\SerahTerimaController;
 use App\Http\Controllers\Petani\TimbangController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
@@ -38,9 +40,13 @@ Route::middleware(['auth', 'peran:pembeli'])->prefix('pembeli')->name('pembeli.'
         Route::get('/', 'index')->name('pesanan');
         Route::get('/{pesanan}', 'lihat')->name('pesanan.lihat');
         Route::delete('/{pesanan}', 'batal')->name('pesanan.batal');
+        Route::post('/{pesanan}/rekening', 'rekening')->name('pesanan.rekening');
         Route::post('/{pesanan}/bayar', [BayarController::class, 'bayar'])->middleware('throttle:20,1')->name('pesanan.bayar');
         Route::post('/{pesanan}/cek', [BayarController::class, 'cek'])->middleware('throttle:20,1')->name('pesanan.cek');
     });
+
+    Route::get('/nota', [NotaController::class, 'index'])->name('nota');
+    Route::get('/nota/{pesanan}', [NotaController::class, 'lihat'])->name('nota.lihat');
 });
 
 Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->group(function () {
@@ -56,6 +62,7 @@ Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->
         Route::put('/{panen}/ubah', 'perbarui');
         Route::delete('/{panen}', 'hapus')->name('panen.hapus');
         Route::post('/{panen}/timbang', TimbangController::class)->name('panen.timbang');
+        Route::post('/{panen}/serahkan', SerahTerimaController::class)->name('panen.serahkan');
         Route::post('/{panen}/batal', 'ajukanBatal')->name('panen.batal');
         Route::delete('/{panen}/batal', 'tarikBatal');
     });
@@ -76,6 +83,12 @@ Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->gro
         Route::get('/', 'index')->name('kuota');
         Route::get('/{panen}', 'lihat')->name('kuota.lihat');
         Route::post('/{panen}/kunci', 'kunci')->name('kuota.kunci');
+    });
+
+    Route::controller(Admin\PembayaranController::class)->prefix('pembayaran')->group(function () {
+        Route::get('/', 'index')->name('pembayaran');
+        Route::post('/{pembayaran}/tandai', 'tandai')->name('pembayaran.tandai');
+        Route::post('/{pembayaran}/cek', 'cek')->middleware('throttle:30,1')->name('pembayaran.cek');
     });
 });
 
