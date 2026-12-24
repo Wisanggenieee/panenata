@@ -22,6 +22,12 @@ class ProfilPetani extends Model
         'status_persetujuan' => 'menunggu',
     ];
 
+    /** Sidik isi profil. Berubah kalau datanya berubah. */
+    public function versi(): string
+    {
+        return hash('sha256', json_encode($this->only($this->getFillable())));
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

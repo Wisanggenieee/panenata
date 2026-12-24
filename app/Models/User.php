@@ -5,11 +5,15 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Enums\Peran;
 use App\Enums\StatusAkun;
+use App\Enums\StatusPersetujuan;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -36,6 +40,27 @@ class User extends Authenticatable
         return $this->status === StatusAkun::Aktif;
     }
 
+    /** U-13: hanya petani aktif yang profilnya sudah disetujui admin. */
+    public function bolehBukaPanen(): bool
+    {
+        return $this->peran === Peran::Petani && $this->aktif()
+            && $this->profilPetani?->status_persetujuan === StatusPersetujuan::Disetujui;
+    }
+
+    /** Mencari petani dari nama atau desanya. */
+    #[Scope]
+    protected function cariPetani(Builder $query, string $kata): void
+    {
+        if ($kata === '') {
+            return;
+        }
+
+        $pola = '%'.addcslashes($kata, '%_\\').'%';
+        $query->where(fn (Builder $query) => $query
+            ->whereLike('name', $pola)
+            ->orWhereHas('profilPetani', fn (Builder $profil) => $profil->whereLike('desa', $pola)));
+    }
+
     public function profilPetani(): HasOne
     {
         return $this->hasOne(ProfilPetani::class);
@@ -45,6 +70,12 @@ class User extends Authenticatable
     public function panen(): HasMany
     {
         return $this->hasMany(Panen::class, 'petani_id');
+    }
+
+    /** Pesanan yang masuk ke panen petani ini. */
+    public function pesananMasuk(): HasManyThrough
+    {
+        return $this->hasManyThrough(Pesanan::class, Panen::class, 'petani_id');
     }
 
     /** Pesanan yang dibuat pembeli ini. */

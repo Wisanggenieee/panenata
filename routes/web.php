@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\KomponenController;
 use App\Http\Controllers\MasukController;
+use App\Http\Controllers\Petani\ProfilController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
 
@@ -23,10 +25,20 @@ Route::middleware(['auth', 'peran:pembeli'])->prefix('pembeli')->name('pembeli.'
 
 Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->group(function () {
     Route::view('/', 'petani.ringkasan')->name('ringkasan');
+    Route::get('/profil', [ProfilController::class, 'lihat'])->name('profil');
+    Route::post('/profil', [ProfilController::class, 'simpan']);
 });
 
 Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::view('/', 'admin.ringkasan')->name('ringkasan');
+
+    Route::controller(Admin\PetaniController::class)->prefix('petani')->group(function () {
+        Route::get('/', 'index')->name('petani');
+        Route::post('/{petani}/setujui', 'setujui')->name('petani.setujui');
+        Route::post('/{petani}/tolak', 'tolak')->name('petani.tolak');
+        Route::post('/{petani}/nonaktifkan', 'nonaktifkan')->name('petani.nonaktifkan');
+        Route::post('/{petani}/aktifkan', 'aktifkan')->name('petani.aktifkan');
+    });
 });
 
 Route::middleware(HanyaLokal::class)->prefix('komponen')->name('komponen.')->controller(KomponenController::class)->group(function () {

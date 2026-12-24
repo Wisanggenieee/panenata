@@ -164,6 +164,14 @@ return [
         'email' => 'email',
         'password' => 'password',
         'peran' => 'peran',
+        'no_hp' => 'nomor HP',
+        'desa' => 'desa dan kecamatan',
+        'luas_lahan' => 'luas lahan',
+        'tanaman_utama' => 'tanaman utama',
+        'foto_lahan' => 'foto lahan',
+        'bank' => 'bank atau e-wallet',
+        'no_rekening' => 'nomor rekening',
+        'alasan_ditolak' => 'alasan',
     ],
 
 ];

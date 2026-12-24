@@ -22,6 +22,12 @@ class Format
         return preg_replace('/,0$/', '', $angka)."\u{00A0}kg";
     }
 
+    /** 0.40 menjadi "0,4 hektare". */
+    public static function hektare(float|string $luas): string
+    {
+        return rtrim(rtrim(number_format((float) $luas, 2, ',', '.'), '0'), ',')."\u{00A0}hektare";
+    }
+
     /** "15 Januari 2027". */
     public static function tanggal(CarbonInterface $tanggal): string
     {

@@ -2,7 +2,9 @@
 
 namespace App\Support;
 
+use App\Enums\KelompokPetani;
 use App\Enums\Peran;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /** Isi menu samping dashboard untuk tiap peran. */
@@ -38,6 +40,17 @@ class Menu
     public static function dashboard(Peran $peran): string
     {
         return route(self::untuk($peran)[0]['rute']);
+    }
+
+    /** @return array<string, int> Angka kecil di menu: yang menunggu dikerjakan. */
+    public static function hitungan(User $user): array
+    {
+        return match ($user->peran) {
+            Peran::Admin => [
+                'admin.petani' => User::query()->tap(fn ($query) => KelompokPetani::Menunggu->saring($query))->count(),
+            ],
+            default => [],
+        };
     }
 
     /** Alamat halaman, atau "#" kalau halamannya belum dibuat di tugas berikutnya. */

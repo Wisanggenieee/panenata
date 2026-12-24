@@ -1,4 +1,6 @@
-@props(['judul', 'keterangan' => null, 'pengguna' => auth()->user(), 'hitungan' => []])
+@props(['judul', 'keterangan' => null, 'pengguna' => auth()->user(), 'hitungan' => null])
+
+@php($hitungan ??= App\Support\Menu::hitungan($pengguna))
 
 {{-- hitungan: angka kecil di menu, contoh ['admin.petani' => 3]. Slot aksi: tombol di kanan judul. --}}
 <x-layout.dasar :$judul>
@@ -55,6 +57,9 @@
 
             @session('berhasil')
                 <x-pesan>{{ $value }}</x-pesan>
+            @endsession
+            @session('gagal')
+                <x-pesan jenis="salah">{{ $value }}</x-pesan>
             @endsession
 
             {{ $slot }}

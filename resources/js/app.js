@@ -1,6 +1,10 @@
 import Alpine from 'alpinejs';
+import kelengkapan from './kelengkapan';
+import pilihFoto from './pilih-foto';
 
 window.Alpine = Alpine;
+Alpine.data('pilihFoto', pilihFoto);
+Alpine.data('kelengkapan', kelengkapan);
 Alpine.start();
 
 // Popup memakai <dialog> bawaan browser: Esc menutupnya dan fokus kembali ke tombol pembuka.

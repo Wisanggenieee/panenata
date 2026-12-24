@@ -13,6 +13,12 @@ enum StatusPesanan: string
     case Dikembalikan = 'dikembalikan';
     case Hangus = 'hangus';
 
+    /** @return list<self> Pesanan yang belum berakhir. */
+    public static function berjalan(): array
+    {
+        return [self::MenungguDp, self::DpDiterima, self::KuotaDibagi, self::Lunas];
+    }
+
     public function label(): string
     {
         return match ($this) {
