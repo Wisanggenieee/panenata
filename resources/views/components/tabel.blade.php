@@ -6,7 +6,8 @@
         </thead>
         <tbody>{{ $slot }}</tbody>
         @isset($kaki)
-            <tfoot>{{ $kaki }}</tfoot>
+            {{-- Tanpa kelas ini, baris jumlah terulang di tiap lembar cetakan. --}}
+            <tfoot class="print:table-row-group">{{ $kaki }}</tfoot>
         @endisset
     </table>
 </div>

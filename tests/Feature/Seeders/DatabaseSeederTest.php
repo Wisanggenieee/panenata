@@ -9,9 +9,11 @@ use App\Enums\StatusPembayaran;
 use App\Enums\StatusPesanan;
 use App\Models\Panen;
 use App\Models\Pembayaran;
+use App\Models\Pesanan;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
@@ -37,6 +39,9 @@ class DatabaseSeederTest extends TestCase
 
         foreach (StatusPanen::cases() as $status) {
             $this->assertTrue(Panen::where('status', $status)->exists(), "Belum ada panen berstatus {$status->value}.");
+        }
+        foreach (StatusPesanan::cases() as $status) {
+            $this->assertTrue(Pesanan::where('status', $status)->exists(), "Belum ada pesanan berstatus {$status->value}.");
         }
     }
 
@@ -67,6 +72,22 @@ class DatabaseSeederTest extends TestCase
         $this->assertEquals($masuk, $keluar);
     }
 
+    /** U-08 dan U-09 harus bisa diperagakan walau kunci Midtrans kosong atau internet mati. */
+    public function test_sepuluh_menit_kemudian_ada_yang_batal_dan_hangus(): void
+    {
+        Http::preventStrayRequests();
+        $this->seed(DatabaseSeeder::class);
+        $jumlah = fn (StatusPesanan $status) => Pesanan::where('status', $status)->count();
+        [$batal, $hangus] = [$jumlah(StatusPesanan::Batal), $jumlah(StatusPesanan::Hangus)];
+
+        $this->artisan('panenata:batas-waktu')->assertSuccessful();
+        $this->assertSame([$batal, $hangus], [$jumlah(StatusPesanan::Batal), $jumlah(StatusPesanan::Hangus)]);
+
+        $this->travel(11)->minutes();
+        $this->artisan('panenata:batas-waktu')->assertSuccessful();
+        $this->assertSame([$batal + 1, $hangus + 1], [$jumlah(StatusPesanan::Batal), $jumlah(StatusPesanan::Hangus)]);
+    }
+
     public function test_foto_yang_dipakai_panen_benar_benar_ada(): void
     {
         $this->seed(DatabaseSeeder::class);
@@ -85,5 +106,16 @@ class DatabaseSeederTest extends TestCase
         } catch (RuntimeException) {
             $this->assertDatabaseEmpty('users');
         }
+    }
+
+    public function test_perintah_demo_menolak_web_sungguhan_dan_bertanya_dulu(): void
+    {
+        $user = User::factory()->create();
+
+        $this->artisan('demo:ulang')->expectsConfirmation('Semua isi database akan dihapus dan diganti data demo. Lanjut?', 'no')->assertSuccessful();
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->artisan('demo:ulang', ['--ya' => true])->assertFailed();
+
+        $this->assertModelExists($user);
     }
 }

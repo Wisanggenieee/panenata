@@ -46,10 +46,12 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function () {
             $this->buatAkun();
             $this->buatPanenDibuka();
+            $this->buatPanenSiapDitimbang();
             $this->buatPanenSiapDibagi();
             $this->buatPanenSiapDiambil();
             $this->buatPanenSelesai();
             $this->buatPanenBatal();
+            $this->buatYangHampirLewatBatas();
         });
     }
 
@@ -91,6 +93,12 @@ class DatabaseSeeder extends Seeder
         $this->panen($this->slamet, 'Jagung Manis', 'jagung', 7000, 24, ['perkiraan_kg' => 150, 'batas_per_orang' => 50]);
     }
 
+    /** Panen hari ini, untuk memperagakan timbang dan bagi dari awal. Pesanannya sama dengan contoh di PRD. */
+    private function buatPanenSiapDitimbang(): void
+    {
+        $this->pesananContohPrd($this->panen($this->slamet, 'Cabai Rawit', 'cabai', 20000, 0));
+    }
+
     /** Contoh di PRD: hasil 70 kg, dipesan 10, 30, dan 80 kg. */
     private function buatPanenSiapDibagi(): void
     {
@@ -100,8 +108,13 @@ class DatabaseSeeder extends Seeder
             'foto_timbangan' => 'contoh/timbangan.webp',
         ]);
 
+        $this->pesananContohPrd($cabai);
+    }
+
+    private function pesananContohPrd(Panen $panen): void
+    {
         foreach ([[$this->rina, 10], [$this->joko, 30], [$this->pengepul, 80]] as [$pembeli, $kg]) {
-            $this->bayarDp($this->pesan($cabai, $pembeli, $kg, StatusPesanan::DpDiterima, ['batas_bayar' => null]));
+            $this->bayarDp($this->pesan($panen, $pembeli, $kg, StatusPesanan::DpDiterima, ['batas_bayar' => null]));
         }
     }
 
@@ -127,8 +140,13 @@ class DatabaseSeeder extends Seeder
         $terong = $this->panen($this->slamet, 'Terong Ungu', 'terong', 8000, -6, ['status' => StatusPanen::MenungguTransfer] + $this->sudahDibagi(30, 5));
         Pembayaran::catatPenyaluran($terong, $this->pesananDiambil($terong, $this->sari, 30));
 
-        $tomat = $this->panen($this->wati, 'Tomat', 'tomat', 9000, -30, ['status' => StatusPanen::Selesai] + $this->sudahDibagi(50, 29));
+        $tomat = $this->panen($this->wati, 'Tomat', 'tomat', 9000, -30, ['status' => StatusPanen::Selesai] + $this->sudahDibagi(60, 29));
         $masuk = $this->pesananDiambil($tomat, $this->rina, 20) + $this->pesananDiambil($tomat, $this->pengepul, 30);
+
+        // AB-07: tidak dilunasi dalam 2 hari, jadi DP-nya hangus dan ikut diteruskan ke petani.
+        $hangus = $this->pesan($tomat, $this->joko, 10, StatusPesanan::Hangus, ['jatah_kg' => 10, 'batas_bayar' => null]);
+        $this->bayarDp($hangus);
+        $masuk += $this->hitungDp($hangus);
 
         // AB-12: semua uang yang masuk diteruskan ke petani.
         Pembayaran::factory()->create([
@@ -162,6 +180,26 @@ class DatabaseSeeder extends Seeder
 
         // AB-09: panen dibatalkan, semua DP dikembalikan.
         $this->bayar($pesanan, JenisPembayaran::Pengembalian, $this->hitungDp($pesanan), StatusPembayaran::Dikembalikan);
+    }
+
+    /** Batasnya lewat 10 menit setelah data demo dibuat, supaya U-08 dan U-09 bisa dicoba tanpa menunggu berhari-hari. */
+    private function buatYangHampirLewatBatas(): void
+    {
+        $batas = now()->addMinutes(10);
+
+        // AB-02: DP tidak dibayar dalam 24 jam.
+        $jagung = $this->panen($this->wati, 'Jagung Manis', 'jagung', 7000, 12, ['perkiraan_kg' => 100, 'batas_per_orang' => 30]);
+        $this->pesan($jagung, $this->pengepul, 25, StatusPesanan::MenungguDp, ['batas_bayar' => $batas, 'created_at' => $batas->copy()->subDay()]);
+
+        // AB-07: sisa bayar tidak dilunasi dalam 2 hari setelah kuota dikunci.
+        $bawang = $this->panen($this->slamet, 'Bawang Merah', 'bawang', 28000, -3, [
+            'status' => StatusPanen::Dibagi,
+            'hasil_kg' => 25,
+            'foto_timbangan' => 'contoh/timbangan.webp',
+            'dikunci_pada' => $batas->copy()->subDays(2),
+            'jadwal_ambil' => today()->addDay()->setTime(8, 0),
+        ]);
+        $this->bayarDp($this->pesan($bawang, $this->pengepul, 15, StatusPesanan::KuotaDibagi, ['jatah_kg' => 15, 'batas_bayar' => $batas]));
     }
 
     /** @param  array<string, mixed>  $isi */

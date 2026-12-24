@@ -39,9 +39,9 @@
         </div>
     </form>
 
-    <section aria-label="Ringkasan" class="grid gap-x-8 gap-y-5 sm:grid-cols-2 laptop:grid-cols-4 print:grid-cols-4">
+    <section aria-label="Ringkasan" class="grid gap-x-8 gap-y-5 sm:grid-cols-2 laptop:grid-cols-4 print:grid-cols-4 print:gap-x-4">
         @foreach (['Uang masuk' => 'masuk', 'Diteruskan ke petani' => 'diteruskan', 'DP dikembalikan' => 'dikembalikan', $labelSisa => 'ditahan'] as $label => $kunci)
-            <p class="text-redup">{{ $label }}<strong class="angka mt-1 block text-judul-popup text-zaitun-tua">{{ Format::rupiah($total[$kunci]) }}</strong></p>
+            <p class="text-redup">{{ $label }}<strong class="angka mt-1 block text-judul-popup text-zaitun-tua print:text-isi-besar">{{ Format::rupiah($total[$kunci]) }}</strong></p>
         @endforeach
     </section>
 
