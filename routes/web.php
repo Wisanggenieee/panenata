@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\KomponenController;
 use App\Http\Controllers\MasukController;
+use App\Http\Controllers\Petani\PanenController;
 use App\Http\Controllers\Petani\ProfilController;
 use App\Http\Middleware\HanyaLokal;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,17 @@ Route::middleware(['auth', 'peran:petani'])->prefix('petani')->name('petani.')->
     Route::view('/', 'petani.ringkasan')->name('ringkasan');
     Route::get('/profil', [ProfilController::class, 'lihat'])->name('profil');
     Route::post('/profil', [ProfilController::class, 'simpan']);
+
+    Route::controller(PanenController::class)->prefix('panen')->group(function () {
+        Route::get('/', 'index')->name('panen');
+        Route::get('/buka', 'buka')->name('panen.buka');
+        Route::post('/buka', 'simpan');
+        Route::get('/{panen}/ubah', 'ubah')->name('panen.ubah');
+        Route::put('/{panen}/ubah', 'perbarui');
+        Route::delete('/{panen}', 'hapus')->name('panen.hapus');
+        Route::post('/{panen}/batal', 'ajukanBatal')->name('panen.batal');
+        Route::delete('/{panen}/batal', 'tarikBatal');
+    });
 });
 
 Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {

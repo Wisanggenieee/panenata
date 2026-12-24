@@ -1,10 +1,12 @@
 import Alpine from 'alpinejs';
+import formPanen from './form-panen';
 import kelengkapan from './kelengkapan';
 import pilihFoto from './pilih-foto';
 
 window.Alpine = Alpine;
 Alpine.data('pilihFoto', pilihFoto);
 Alpine.data('kelengkapan', kelengkapan);
+Alpine.data('formPanen', formPanen);
 Alpine.start();
 
 // Popup memakai <dialog> bawaan browser: Esc menutupnya dan fokus kembali ke tombol pembuka.

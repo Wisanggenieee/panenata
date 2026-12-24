@@ -19,6 +19,12 @@ enum StatusPesanan: string
         return [self::MenungguDp, self::DpDiterima, self::KuotaDibagi, self::Lunas];
     }
 
+    /** @return list<self> Pesanan yang ikut dihitung sebagai "dipesan". Yang batal dan dikembalikan tidak. */
+    public static function terhitung(): array
+    {
+        return [...self::berjalan(), self::Diambil, self::Hangus];
+    }
+
     public function label(): string
     {
         return match ($this) {

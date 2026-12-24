@@ -19,7 +19,7 @@
         <div @class(['h-full rounded-full', 'bg-bata' => $melebihi, 'bg-daun-muda' => ! $melebihi]) style="width: {{ round($persen, 1) }}%"></div>
     </div>
     <div class="angka mt-2 flex flex-wrap justify-between gap-x-2.5 text-label">
-        <span>{{ Str::before(App\Support\Format::kg($dipesan), "\u{00A0}") }} dari {{ App\Support\Format::kg($perkiraan) }}</span>
+        <span data-kartu="kuota">{{ Str::before(App\Support\Format::kg($dipesan), "\u{00A0}") }} dari {{ App\Support\Format::kg($perkiraan) }}</span>
         <span @class(['font-medium', 'text-bata-tua' => $melebihi, 'text-redup' => ! $melebihi])>{{ $keterangan }}</span>
     </div>
 </div>

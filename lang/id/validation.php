@@ -172,6 +172,14 @@ return [
         'bank' => 'bank atau e-wallet',
         'no_rekening' => 'nomor rekening',
         'alasan_ditolak' => 'alasan',
+        'alasan_batal' => 'alasan',
+        'nama' => 'nama hasil panen',
+        'harga' => 'harga per kg',
+        'perkiraan_kg' => 'perkiraan',
+        'batas_per_orang' => 'batas per orang',
+        'tanggal_panen' => 'tanggal panen',
+        'jadwal_ambil' => 'jadwal ambil',
+        'lokasi_ambil' => 'lokasi ambil',
     ],
 
 ];

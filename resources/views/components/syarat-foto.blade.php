@@ -3,4 +3,5 @@
     <li>Minimal 1200 x 900 px</li>
     <li>Maksimal 5 MB per foto</li>
     <li>JPG, PNG, atau WebP</li>
+    {{ $slot }}
 </ul>
