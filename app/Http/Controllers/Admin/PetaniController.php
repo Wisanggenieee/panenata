@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\KelompokPetani;
 use App\Enums\Peran;
-use App\Enums\StatusAkun;
 use App\Enums\StatusPersetujuan;
 use App\Enums\StatusPesanan;
 use App\Http\Controllers\Controller;
@@ -19,7 +18,7 @@ class PetaniController extends Controller
 {
     public function index(Request $request): View
     {
-        $dipilih = User::where('peran', Peran::Petani)
+        $dipilih = User::withTrashed()->where('peran', Peran::Petani)
             ->with('profilPetani')
             ->withCount(['pesananMasuk as pesanan_jalan' => fn ($query) => $query->whereIn('pesanan.status', StatusPesanan::berjalan())])
             ->find($request->integer('pilih'));
@@ -57,16 +56,6 @@ class PetaniController extends Controller
         return $this->putuskan($request, $petani, StatusPersetujuan::Ditolak, $data['alasan_ditolak'], "Pendaftaran $petani->name ditolak.");
     }
 
-    public function nonaktifkan(User $petani): RedirectResponse
-    {
-        return $this->ubahAkun($petani, StatusAkun::Nonaktif, "$petani->name sudah dinonaktifkan.");
-    }
-
-    public function aktifkan(User $petani): RedirectResponse
-    {
-        return $this->ubahAkun($petani, StatusAkun::Aktif, "$petani->name aktif lagi.");
-    }
-
     private function putuskan(Request $request, User $petani, StatusPersetujuan $status, ?string $alasan, string $pesan): RedirectResponse
     {
         $this->pastikanPetani($petani);
@@ -89,15 +78,6 @@ class PetaniController extends Controller
         $tujuan = redirect()->route('admin.petani', ['pilih' => $petani->id]);
 
         return $berhasil ? $tujuan->with('berhasil', $pesan) : $tujuan->with('gagal', 'Data petani ini baru saja berubah. Periksa lagi sebelum memutuskan.');
-    }
-
-    private function ubahAkun(User $petani, StatusAkun $status, string $pesan): RedirectResponse
-    {
-        $this->pastikanPetani($petani);
-        $petani->status = $status;
-        $petani->save();
-
-        return redirect()->route('admin.petani', ['pilih' => $petani->id])->with('berhasil', $pesan);
     }
 
     private function pastikanPetani(User $petani): void

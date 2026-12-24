@@ -10,10 +10,15 @@ enum KelompokPanen: string
 {
     case Berjalan = 'berjalan';
     case Selesai = 'selesai';
+    case Terhapus = 'terhapus';
 
     public static function dari(Panen $panen): self
     {
-        return $panen->status->berakhir() ? self::Selesai : self::Berjalan;
+        return match (true) {
+            $panen->trashed() => self::Terhapus,
+            $panen->status->berakhir() => self::Selesai,
+            default => self::Berjalan,
+        };
     }
 
     /** @param Builder<Panen> $query */
@@ -21,7 +26,11 @@ enum KelompokPanen: string
     {
         $berakhir = array_filter(StatusPanen::cases(), fn (StatusPanen $status) => $status->berakhir());
 
-        $this === self::Selesai ? $query->whereIn('status', $berakhir) : $query->whereNotIn('status', $berakhir);
+        match ($this) {
+            self::Berjalan => $query->whereNotIn('status', $berakhir),
+            self::Selesai => $query->whereIn('status', $berakhir),
+            self::Terhapus => $query->terhapus(),
+        };
     }
 
     public function label(): string
@@ -29,6 +38,7 @@ enum KelompokPanen: string
         return match ($this) {
             self::Berjalan => 'Berjalan',
             self::Selesai => 'Selesai',
+            self::Terhapus => 'Terhapus',
         };
     }
 }

@@ -90,26 +90,16 @@
                                 </form>
                             </x-popup>
                             @break
-                        @case(KelompokPetani::Aktif)
-                            <x-tombol type="button" jenis="kedua" data-buka-popup="popup-nonaktif">Nonaktifkan</x-tombol>
-                            <x-popup id="popup-nonaktif" judul="Nonaktifkan {{ $dipilih->name }}?">
-                                <p>Akunnya langsung keluar dan tidak bisa masuk lagi. Pesanan yang berjalan tetap harus diselesaikan.</p>
-                                <form method="POST" action="{{ route('admin.petani.nonaktifkan', $dipilih) }}" class="mt-6 flex flex-wrap gap-3">
-                                    @csrf
-                                    <x-tombol jenis="hapus">Nonaktifkan sekarang</x-tombol>
-                                    <x-tombol type="button" jenis="kedua" data-tutup-popup>Tidak jadi</x-tombol>
-                                </form>
-                            </x-popup>
-                            @break
-                        @case(KelompokPetani::Nonaktif)
-                            <form method="POST" action="{{ route('admin.petani.aktifkan', $dipilih) }}">
-                                @csrf
-                                <x-tombol>Aktifkan lagi</x-tombol>
-                            </form>
-                            @break
                         @case(KelompokPetani::BelumLengkap)
-                            <p class="text-redup">Belum bisa diperiksa, karena petani ini belum mengirim profilnya.</p>
+                            <p class="mb-4 text-redup">Belum bisa diperiksa, karena petani ini belum mengirim profilnya.</p>
+                            @break
                     @endswitch
+
+                    @unless (KelompokPetani::dari($dipilih) === KelompokPetani::Menunggu)
+                        <div class="mt-4 first:mt-0">
+                            <x-admin.kelola-akun :akun="$dipilih" keterangan="Akunnya langsung keluar dan tidak bisa masuk lagi. Pesanan yang berjalan tetap harus diselesaikan." />
+                        </div>
+                    @endunless
                 </div>
             @else
                 <div class="px-5 py-[22px] laptop:px-[30px]"><x-kosong judul="Pilih petani">Rincian dan tombol persetujuannya muncul di sini.</x-kosong></div>

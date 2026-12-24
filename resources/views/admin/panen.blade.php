@@ -52,7 +52,37 @@
                         <dt>Uang masuk</dt><dd>{{ Format::rupiah((int) $dipilih->uang_masuk) }}</dd>
                     </x-rincian>
 
-                    @if ($dipilih->status === StatusPanen::MintaBatal)
+                    @if ($dipilih->trashed())
+                        <form method="POST" action="{{ route('admin.panen.kembalikan', $dipilih->id) }}">
+                            @csrf
+                            <x-tombol>Kembalikan panen</x-tombol>
+                        </form>
+                        <p class="mt-4 text-redup">Hilang permanen dalam {{ $dipilih->sisaHari() }} hari.</p>
+                    @elseif ($dipilih->status === StatusPanen::Dibuka)
+                        <div class="flex flex-wrap gap-x-2.5 gap-y-2">
+                            <form method="POST" action="{{ route('admin.panen.tampilkan', $dipilih) }}">
+                                @csrf
+                                <input type="hidden" name="tampil" value="{{ $dipilih->tampil ? 0 : 1 }}">
+                                <x-tombol jenis="kedua">{{ $dipilih->tampil ? 'Sembunyikan' : 'Tampilkan' }}</x-tombol>
+                            </form>
+                            @if ($dipilih->bisaDihapus())
+                                <x-tombol type="button" jenis="ringan-hapus" data-buka-popup="popup-hapus">Hapus</x-tombol>
+                            @endif
+                        </div>
+                        @if ($dipilih->bisaDihapus())
+                            <x-popup id="popup-hapus" judul="Hapus {{ $dipilih->nama }}?">
+                                <p>Belum ada pesanan, dan masih bisa dikembalikan dalam {{ $dipilih::hariSimpan() }} hari.</p>
+                                <form method="POST" action="{{ route('admin.panen.hapus', $dipilih) }}" class="mt-6 flex flex-wrap gap-3">
+                                    @csrf
+                                    @method('DELETE')
+                                    <x-tombol jenis="hapus">Hapus panen</x-tombol>
+                                    <x-tombol type="button" jenis="kedua" data-tutup-popup>Tidak jadi</x-tombol>
+                                </form>
+                            </x-popup>
+                        @else
+                            <p class="mt-4 text-redup">Sudah ada pesanan, jadi tidak bisa dihapus. Pembatalan diajukan oleh petaninya.</p>
+                        @endif
+                    @elseif ($dipilih->status === StatusPanen::MintaBatal)
                         <div class="mb-[18px] rounded-isian bg-status-kuning px-[18px] py-3.5">
                             <p class="font-semibold">{{ $dipilih->petani->name }} minta panen ini dibatalkan</p>
                             <p class="mt-1">Alasan: {{ $dipilih->alasan_batal }}</p>

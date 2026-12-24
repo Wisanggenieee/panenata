@@ -33,6 +33,13 @@ return [
         'server_key' => env('MIDTRANS_SERVER_KEY'),
     ],
 
+    // Kalau kosong, tombol Google tidak ditampilkan.
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => '/masuk/google/kembali',
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

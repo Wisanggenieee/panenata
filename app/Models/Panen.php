@@ -5,12 +5,15 @@ namespace App\Models;
 use App\Enums\StatusAkun;
 use App\Enums\StatusPanen;
 use App\Enums\StatusPesanan;
+use App\Models\Concerns\BisaDikembalikan;
+use App\Services\SimpanFoto;
 use Database\Factories\PanenFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -21,7 +24,7 @@ use Illuminate\Support\Facades\Storage;
 class Panen extends Model
 {
     /** @use HasFactory<PanenFactory> */
-    use HasFactory, SoftDeletes;
+    use BisaDikembalikan, HasFactory, Prunable, SoftDeletes;
 
     protected $table = 'panen';
 
@@ -56,6 +59,45 @@ class Panen extends Model
             ->whereRelation('petani', 'status', StatusAkun::Aktif);
     }
 
+    /** Mencari dari nama hasil panen, nama petani, atau desanya. */
+    #[Scope]
+    protected function cari(Builder $query, string $kata): void
+    {
+        if ($kata === '') {
+            return;
+        }
+
+        $query->where(fn (Builder $query) => $query
+            ->whereLike('nama', '%'.addcslashes($kata, '%_\\').'%')
+            ->orWhereHas('petani', fn (Builder $petani) => $petani->cariPetani($kata)));
+    }
+
+    /** Yang pesanannya masih muat dalam perkiraan panen. */
+    #[Scope]
+    protected function belumMelebihi(Builder $query): void
+    {
+        $dipesan = Pesanan::query()->selectRaw('coalesce(sum(jumlah_kg), 0)')
+            ->whereColumn('panen_id', 'panen.id')->whereIn('status', StatusPesanan::terhitung());
+
+        $query->where('perkiraan_kg', '>=', $dipesan);
+    }
+
+    /** Dihapus permanen setelah 30 hari. Yang pernah dipesan tetap disimpan sebagai riwayat. */
+    public function prunable(): Builder
+    {
+        return static::query()->lewatMasaSimpan()->doesntHave('pesanan');
+    }
+
+    protected function pruning(): void
+    {
+        foreach ($this->foto ?? [] as $lokasi) {
+            // Foto contoh dipakai bersama, jadi hanya foto unggahan yang ikut dihapus.
+            if (str_starts_with($lokasi, 'panen/')) {
+                app(SimpanFoto::class)->hapus($lokasi);
+            }
+        }
+    }
+
     /** Menambah kolom "dipesan" (kg) dalam satu query, supaya tidak menghitung ulang untuk tiap kartu. */
     #[Scope]
     protected function denganDipesan(Builder $query): void
@@ -67,6 +109,12 @@ class Panen extends Model
     public function sudahDipesan(): bool
     {
         return $this->pesanan()->where('status', '!=', StatusPesanan::Batal)->exists();
+    }
+
+    /** AB-13: hanya panen yang masih dibuka dan belum dipesan. */
+    public function bisaDihapus(): bool
+    {
+        return $this->status === StatusPanen::Dibuka && ! $this->sudahDipesan();
     }
 
     public function siapDitimbang(): bool

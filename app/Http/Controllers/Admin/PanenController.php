@@ -10,6 +10,7 @@ use App\Models\Panen;
 use App\Services\BatalkanPanen;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PanenController extends Controller
@@ -18,7 +19,7 @@ class PanenController extends Controller
 
     public function index(Request $request): View
     {
-        $dipilih = Panen::with('petani')->denganDipesan()
+        $dipilih = Panen::withTrashed()->with('petani')->denganDipesan()
             ->withSum(['pembayaran as uang_masuk' => fn ($query) => $query->uangMasuk()->where('status', StatusPembayaran::Diterima)], 'jumlah')
             ->withCount(['pesanan as pemesan_dp' => fn ($query) => $query->sudahDp()])
             ->find($request->integer('pilih'));
@@ -52,6 +53,38 @@ class PanenController extends Controller
     public function tolakBatal(Panen $panen): RedirectResponse
     {
         return $this->kembali($panen, $this->batalkanPanen->tolak($panen), 'Permintaan batal ditolak. Panen tetap berjalan.');
+    }
+
+    /** Panen yang disembunyikan tidak tampil di Beranda, tapi pesanan yang sudah masuk tetap jalan. */
+    public function tampilkan(Request $request, Panen $panen): RedirectResponse
+    {
+        $panen->tampil = $request->boolean('tampil');
+        $panen->save();
+
+        return redirect()->route('admin.panen', ['pilih' => $panen->id])
+            ->with('berhasil', $panen->nama.($panen->tampil ? ' tampil di Beranda.' : ' disembunyikan dari Beranda.'));
+    }
+
+    /** AB-13: yang sudah dipesan hanya bisa dibatalkan, bukan dihapus. */
+    public function hapus(Panen $panen): RedirectResponse
+    {
+        $terhapus = DB::transaction(function () use ($panen) {
+            $panen = Panen::lockForUpdate()->findOrFail($panen->id);
+
+            return $panen->bisaDihapus() ? $panen->delete() : false;
+        });
+
+        return redirect()->route('admin.panen', ['pilih' => $panen->id])->with(...$terhapus
+            ? ['berhasil', "$panen->nama dihapus. Masih bisa dikembalikan dalam ".Panen::hariSimpan().' hari.']
+            : ['gagal', "$panen->nama sudah dipesan, jadi tidak bisa dihapus."]);
+    }
+
+    public function kembalikan(int $panen): RedirectResponse
+    {
+        $panen = Panen::terhapus()->findOrFail($panen);
+        $panen->restore();
+
+        return redirect()->route('admin.panen', ['pilih' => $panen->id])->with('berhasil', "$panen->nama dikembalikan.");
     }
 
     private function kembali(Panen $panen, bool $berhasil, string $pesan): RedirectResponse

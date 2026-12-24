@@ -1,10 +1,14 @@
 <?php
 
+use App\Enums\Peran;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\CariPanenController;
 use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\DetailPanenController;
+use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\KomponenController;
+use App\Http\Controllers\LupaPasswordController;
 use App\Http\Controllers\MasukController;
 use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\Pembeli\BayarController;
@@ -20,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', BerandaController::class)->name('beranda');
 
+Route::get('/panen', CariPanenController::class)->name('panen.cari');
 Route::get('/panen/{panen}', [DetailPanenController::class, 'lihat'])->name('panen.detail');
 Route::get('/panen/{panen}/hitung', [DetailPanenController::class, 'hitung'])->middleware('throttle:120,1')->name('panen.hitung');
 Route::post('/panen/{panen}/pesan', [PesananController::class, 'simpan'])->middleware(['auth', 'peran:pembeli', 'throttle:20,1'])->name('panen.pesan');
@@ -31,6 +36,15 @@ Route::middleware('guest')->group(function () {
     Route::post('/masuk', [MasukController::class, 'masuk'])->middleware('throttle:masuk');
     Route::get('/daftar', BerandaController::class)->defaults('popup', 'daftar')->name('daftar');
     Route::post('/daftar', [DaftarController::class, 'simpan']);
+
+    Route::get('/masuk/google', [GoogleController::class, 'buka'])->name('google');
+    Route::get('/masuk/google/kembali', [GoogleController::class, 'kembali'])->middleware('throttle:20,1')->name('google.kembali');
+
+    Route::get('/lupa-password', BerandaController::class)->defaults('popup', 'lupa')->name('password.lupa');
+    Route::post('/lupa-password', [LupaPasswordController::class, 'kirim'])->middleware('throttle:5,1');
+    // Nama password.reset dipakai Laravel untuk membuat tautan di email.
+    Route::get('/password-baru/{token}', [LupaPasswordController::class, 'baru'])->name('password.reset');
+    Route::post('/password-baru', [LupaPasswordController::class, 'simpan'])->middleware('throttle:10,1')->name('password.update');
 });
 
 Route::post('/keluar', [MasukController::class, 'keluar'])->middleware('auth')->name('keluar');
@@ -76,14 +90,26 @@ Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->gro
         Route::get('/', 'index')->name('petani');
         Route::post('/{petani}/setujui', 'setujui')->name('petani.setujui');
         Route::post('/{petani}/tolak', 'tolak')->name('petani.tolak');
-        Route::post('/{petani}/nonaktifkan', 'nonaktifkan')->name('petani.nonaktifkan');
-        Route::post('/{petani}/aktifkan', 'aktifkan')->name('petani.aktifkan');
     });
+
+    Route::get('/pembeli', Admin\PembeliController::class)->name('pembeli');
+
+    foreach ([Peran::Petani, Peran::Pembeli] as $peran) {
+        Route::controller(Admin\AkunController::class)->prefix("$peran->value/{akun}")->name("$peran->value.")->group(function () {
+            Route::post('/nonaktifkan', 'nonaktifkan')->name('nonaktifkan');
+            Route::post('/aktifkan', 'aktifkan')->name('aktifkan');
+            Route::delete('/', 'hapus')->name('hapus');
+            Route::post('/kembalikan', 'kembalikan')->name('kembalikan');
+        });
+    }
 
     Route::controller(Admin\PanenController::class)->prefix('panen')->group(function () {
         Route::get('/', 'index')->name('panen');
         Route::post('/{panen}/setujui-batal', 'setujuiBatal')->name('panen.setujui-batal');
         Route::post('/{panen}/tolak-batal', 'tolakBatal')->name('panen.tolak-batal');
+        Route::post('/{panen}/tampilkan', 'tampilkan')->name('panen.tampilkan');
+        Route::delete('/{panen}', 'hapus')->name('panen.hapus');
+        Route::post('/{panen}/kembalikan', 'kembalikan')->name('panen.kembalikan');
     });
 
     Route::controller(Admin\KuotaController::class)->prefix('kuota')->group(function () {

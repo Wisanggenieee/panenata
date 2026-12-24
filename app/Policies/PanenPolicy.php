@@ -63,7 +63,7 @@ class PanenPolicy
             return Response::deny();
         }
 
-        return $panen->status === StatusPanen::Dibuka && ! $panen->sudahDipesan()
+        return $panen->bisaDihapus()
             ? Response::allow()
             : Response::deny("Panen ini sudah dipesan, jadi tidak bisa $aksi.");
     }

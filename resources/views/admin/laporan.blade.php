@@ -16,6 +16,12 @@
         <x-tombol type="button" onclick="print()" class="print:hidden">Unduh PDF</x-tombol>
     </x-slot:aksi>
 
+    {{-- Judul di layar ikut tersembunyi saat dicetak, jadi ditulis lagi untuk PDF. --}}
+    <div class="hidden print:block">
+        <h1 class="text-judul-popup">Laporan transaksi Panenata</h1>
+        <p>{{ $rentang }}{{ $panen ? ", $panen" : '' }}</p>
+    </div>
+
     <form method="GET" action="{{ route('admin.laporan') }}" class="flex flex-wrap items-start gap-4 print:hidden" novalidate>
         <x-isian nama="dari" label="Dari" tipe="date" :nilai="$dari?->toDateString()" class="flex-[0_1_190px] max-laptop:flex-[1_1_140px]" />
         <x-isian nama="sampai" label="Sampai" tipe="date" :nilai="$sampai?->toDateString()" class="flex-[0_1_190px] max-laptop:flex-[1_1_140px]" />

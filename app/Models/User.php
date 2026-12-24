@@ -6,12 +6,15 @@ namespace App\Models;
 use App\Enums\Peran;
 use App\Enums\StatusAkun;
 use App\Enums\StatusPersetujuan;
+use App\Models\Concerns\BisaDikembalikan;
+use App\Services\SimpanFoto;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -25,7 +28,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, SoftDeletes;
+    use BisaDikembalikan, HasFactory, Notifiable, Prunable, SoftDeletes;
 
     public const PESAN_NONAKTIF = 'Akun ini dinonaktifkan. Hubungi admin.';
 
@@ -61,6 +64,41 @@ class User extends Authenticatable
             ->orWhereHas('profilPetani', fn (Builder $profil) => $profil->whereLike('desa', $pola)));
     }
 
+    /** Mencari pembeli dari nama atau nomor HP-nya. */
+    #[Scope]
+    protected function cariPembeli(Builder $query, string $kata): void
+    {
+        if ($kata === '') {
+            return;
+        }
+
+        $angka = preg_replace('/\D/', '', $kata);
+        $query->where(fn (Builder $query) => $query
+            ->whereLike('name', '%'.addcslashes($kata, '%_\\').'%')
+            ->when($angka !== '', fn (Builder $query) => $query->orWhereLike('no_hp', "%$angka%")));
+    }
+
+    /** AB-14: pernah memesan atau pernah membuka panen, termasuk panen yang sudah dihapus. */
+    public function punyaTransaksi(): bool
+    {
+        return $this->pesanan()->exists() || $this->panen()->withTrashed()->exists();
+    }
+
+    /** Dihapus permanen setelah 30 hari. */
+    public function prunable(): Builder
+    {
+        return static::query()->lewatMasaSimpan()->doesntHave('pesanan')
+            ->whereDoesntHave('panen', fn (Builder $panen) => $panen->withTrashed());
+    }
+
+    protected function pruning(): void
+    {
+        if ($this->profilPetani) {
+            app(SimpanFoto::class)->hapus($this->profilPetani->foto_lahan);
+            $this->profilPetani->delete();
+        }
+    }
+
     public function profilPetani(): HasOne
     {
         return $this->hasOne(ProfilPetani::class);
@@ -82,6 +120,12 @@ class User extends Authenticatable
     public function pesanan(): HasMany
     {
         return $this->hasMany(Pesanan::class, 'pembeli_id');
+    }
+
+    /** Semua pembayaran dari pesanan pembeli ini. */
+    public function pembayaran(): HasManyThrough
+    {
+        return $this->hasManyThrough(Pembayaran::class, Pesanan::class, 'pembeli_id');
     }
 
     /**

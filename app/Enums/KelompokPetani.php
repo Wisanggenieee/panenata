@@ -13,9 +13,14 @@ enum KelompokPetani: string
     case Nonaktif = 'nonaktif';
     case Ditolak = 'ditolak';
     case BelumLengkap = 'belum_lengkap';
+    case Terhapus = 'terhapus';
 
     public static function dari(User $petani): self
     {
+        if ($petani->trashed()) {
+            return self::Terhapus;
+        }
+
         if (! $petani->aktif()) {
             return self::Nonaktif;
         }
@@ -31,6 +36,12 @@ enum KelompokPetani: string
     /** @param Builder<User> $query */
     public function saring(Builder $query): void
     {
+        if ($this === self::Terhapus) {
+            $query->where('peran', Peran::Petani)->terhapus();
+
+            return;
+        }
+
         $query->where('peran', Peran::Petani)
             ->where('status', $this === self::Nonaktif ? StatusAkun::Nonaktif : StatusAkun::Aktif);
 
@@ -39,7 +50,7 @@ enum KelompokPetani: string
             self::Aktif => $query->whereRelation('profilPetani', 'status_persetujuan', StatusPersetujuan::Disetujui),
             self::Ditolak => $query->whereRelation('profilPetani', 'status_persetujuan', StatusPersetujuan::Ditolak),
             self::BelumLengkap => $query->doesntHave('profilPetani'),
-            self::Nonaktif => null,
+            self::Nonaktif, self::Terhapus => null,
         };
     }
 
@@ -51,6 +62,7 @@ enum KelompokPetani: string
             self::Nonaktif => 'Nonaktif',
             self::Ditolak => 'Ditolak',
             self::BelumLengkap => 'Belum lengkap',
+            self::Terhapus => 'Terhapus',
         };
     }
 
@@ -61,7 +73,7 @@ enum KelompokPetani: string
             self::Menunggu => 'kuning',
             self::Aktif => 'hijau',
             self::Nonaktif => 'merah',
-            self::Ditolak, self::BelumLengkap => 'abu',
+            self::Ditolak, self::BelumLengkap, self::Terhapus => 'abu',
         };
     }
 }

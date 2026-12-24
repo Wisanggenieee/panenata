@@ -1,6 +1,6 @@
 @props(['judul', 'popup' => null, 'penuh' => false])
 
-{{-- popup: "masuk" atau "daftar", untuk langsung membuka popupnya.
+{{-- popup: "masuk", "daftar", atau "lupa", untuk langsung membuka popupnya.
     penuh: isi halaman selebar layar dan naik ke belakang menu, dipakai Beranda. --}}
 
 @php
@@ -64,5 +64,6 @@
     @guest
         <x-akun.popup-masuk :buka="$popup === 'masuk'" />
         <x-akun.popup-daftar :buka="$popup === 'daftar'" />
+        <x-akun.popup-lupa :buka="$popup === 'lupa'" />
     @endguest
 </x-layout.dasar>

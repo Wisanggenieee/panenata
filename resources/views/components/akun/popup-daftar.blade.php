@@ -17,5 +17,6 @@
         </div>
         <x-tombol class="text-isi-besar">Daftar</x-tombol>
     </form>
+    <x-akun.tombol-google>Daftar dengan Google</x-akun.tombol-google>
     <p class="mt-3.5 text-center text-redup">Sudah punya akun? <a href="{{ route('masuk') }}" data-buka-popup="popup-masuk" class="inline-flex min-h-11 items-center font-semibold text-daun-tua underline underline-offset-4">Masuk</a></p>
 </x-popup>
