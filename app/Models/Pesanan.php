@@ -64,6 +64,19 @@ class Pesanan extends Model
             && $this->batas_bayar?->isFuture() === true;
     }
 
+    /** Pesanan yang lunas mendapat kode ambil 4 angka untuk ditunjukkan ke petani. */
+    public function lunaskan(): void
+    {
+        do {
+            $kode = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+        } while (self::where('panen_id', $this->panen_id)->where('kode_ambil', $kode)->exists());
+
+        $this->status = StatusPesanan::Lunas;
+        $this->kode_ambil = $kode;
+        $this->batas_bayar = null;
+        $this->save();
+    }
+
     /** Dihitung dari jatah kalau kuotanya sudah dibagi, dari jumlah pesanan kalau belum. */
     public function total(): int
     {

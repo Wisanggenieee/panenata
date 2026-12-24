@@ -60,7 +60,7 @@
                 <x-halaman :$daftar />
             </div>
 
-            <x-kotak id="bayar" warna="hijau" class="flex-[1_1_300px] scroll-mt-24">
+            <x-kotak id="bayar" warna="hijau" class="flex-[1_1_340px] scroll-mt-24">
                 @if ($terpilih?->bisaDibayar())
                     @include('pembeli.pesanan.bayar', ['pesanan' => $terpilih])
                 @else

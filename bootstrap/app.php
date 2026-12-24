@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Diperiksa di tiap halaman, supaya akun yang dinonaktifkan langsung keluar.
         $middleware->web(append: [PastikanAkunAktif::class]);
         $middleware->alias(['peran' => PastikanPeran::class]);
+        // Midtrans tidak punya token CSRF. Pengirimnya diperiksa lewat tanda tangan.
+        $middleware->preventRequestForgery(except: ['midtrans/notifikasi']);
         $middleware->redirectGuestsTo(fn () => route('masuk'));
         $middleware->redirectUsersTo(fn (Request $request) => Menu::dashboard($request->user()->peran));
     })

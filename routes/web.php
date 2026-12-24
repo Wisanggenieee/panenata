@@ -6,6 +6,8 @@ use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\DetailPanenController;
 use App\Http\Controllers\KomponenController;
 use App\Http\Controllers\MasukController;
+use App\Http\Controllers\MidtransController;
+use App\Http\Controllers\Pembeli\BayarController;
 use App\Http\Controllers\Pembeli\PesananController;
 use App\Http\Controllers\Petani\PanenController;
 use App\Http\Controllers\Petani\ProfilController;
@@ -17,6 +19,8 @@ Route::get('/', BerandaController::class)->name('beranda');
 Route::get('/panen/{panen}', [DetailPanenController::class, 'lihat'])->name('panen.detail');
 Route::get('/panen/{panen}/hitung', [DetailPanenController::class, 'hitung'])->middleware('throttle:120,1')->name('panen.hitung');
 Route::post('/panen/{panen}/pesan', [PesananController::class, 'simpan'])->middleware(['auth', 'peran:pembeli', 'throttle:20,1'])->name('panen.pesan');
+
+Route::post('/midtrans/notifikasi', [MidtransController::class, 'notifikasi'])->middleware('throttle:120,1')->name('midtrans.notifikasi');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', BerandaController::class)->defaults('popup', 'masuk')->name('masuk');
@@ -32,6 +36,8 @@ Route::middleware(['auth', 'peran:pembeli'])->prefix('pembeli')->name('pembeli.'
         Route::get('/', 'index')->name('pesanan');
         Route::get('/{pesanan}', 'lihat')->name('pesanan.lihat');
         Route::delete('/{pesanan}', 'batal')->name('pesanan.batal');
+        Route::post('/{pesanan}/bayar', [BayarController::class, 'bayar'])->middleware('throttle:20,1')->name('pesanan.bayar');
+        Route::post('/{pesanan}/cek', [BayarController::class, 'cek'])->middleware('throttle:20,1')->name('pesanan.cek');
     });
 });
 
