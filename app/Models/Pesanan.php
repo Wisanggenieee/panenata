@@ -59,6 +59,19 @@ class Pesanan extends Model
         $query->whereIn('status', [StatusPesanan::MenungguDp, StatusPesanan::KuotaDibagi])->where('batas_bayar', '>', now());
     }
 
+    /** Yang batas waktunya habis dan harus diakhiri sistem. */
+    #[Scope]
+    protected function lewatBatas(Builder $query): void
+    {
+        $query->whereIn('status', [StatusPesanan::MenungguDp, StatusPesanan::KuotaDibagi])->where('batas_bayar', '<=', now());
+    }
+
+    #[Scope]
+    protected function sudahDp(Builder $query): void
+    {
+        $query->where('status', StatusPesanan::DpDiterima);
+    }
+
     #[Scope]
     protected function berjalan(Builder $query): void
     {

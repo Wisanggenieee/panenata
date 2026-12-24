@@ -50,6 +50,10 @@
                             <p class="mt-3.5">Sisa bayar tidak dilunasi sampai batas waktunya, jadi DP hangus dan diteruskan ke petani.</p>
                         @endif
 
+                        @if ($pesanan->status === StatusPesanan::Dikembalikan && $pesanan->panen->alasan_batal)
+                            <p class="mt-3.5">Panen dibatalkan: {{ $pesanan->panen->alasan_batal }}</p>
+                        @endif
+
                         @if ($pesanan->pengembalian->isNotEmpty())
                             @include('pembeli.pesanan.pengembalian')
                         @endif

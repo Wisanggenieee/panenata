@@ -51,6 +51,7 @@ class Menu
         return match ($user->peran) {
             Peran::Admin => [
                 'admin.petani' => User::query()->tap(fn ($query) => KelompokPetani::Menunggu->saring($query))->count(),
+                'admin.panen' => Panen::where('status', StatusPanen::MintaBatal)->count(),
                 'admin.pembayaran' => Pembayaran::siapDitransfer()->count(),
                 'admin.kuota' => Panen::where('status', StatusPanen::Ditimbang)->count(),
             ],

@@ -15,6 +15,12 @@ enum StatusPanen: string
     case MintaBatal = 'minta_batal';
     case Dibatalkan = 'dibatalkan';
 
+    /** Sudah berakhir, tidak ada lagi yang dikerjakan. */
+    public function berakhir(): bool
+    {
+        return in_array($this, [self::Selesai, self::Dibatalkan], true);
+    }
+
     public function label(): string
     {
         return match ($this) {

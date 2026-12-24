@@ -79,6 +79,12 @@ Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->gro
         Route::post('/{petani}/aktifkan', 'aktifkan')->name('petani.aktifkan');
     });
 
+    Route::controller(Admin\PanenController::class)->prefix('panen')->group(function () {
+        Route::get('/', 'index')->name('panen');
+        Route::post('/{panen}/setujui-batal', 'setujuiBatal')->name('panen.setujui-batal');
+        Route::post('/{panen}/tolak-batal', 'tolakBatal')->name('panen.tolak-batal');
+    });
+
     Route::controller(Admin\KuotaController::class)->prefix('kuota')->group(function () {
         Route::get('/', 'index')->name('kuota');
         Route::get('/{panen}', 'lihat')->name('kuota.lihat');
